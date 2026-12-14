@@ -294,7 +294,7 @@
     const ok = req.filter(el => el.type === 'radio' ? form.querySelector('[name="' + el.name + '"]:checked')
       : el.type === 'checkbox' ? el.checked : el.value.trim()).length;
     const p = req.length ? Math.round(ok / req.length * 100) : 0;
-    fill1.style.width = p + '%'; pct.textContent = form.hidden ? '' : p + '%';
+    fill1.style.width = (form.hidden ? 100 : p) + '%'; pct.textContent = form.hidden ? '' : p + '%';
   }
   form.addEventListener('input', progress); form.addEventListener('change', progress);
   const bar = document.getElementById('progress');
