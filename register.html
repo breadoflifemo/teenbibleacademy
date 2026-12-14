@@ -42,11 +42,13 @@
   <p class="lead">Have you read the <a href="rules.html" target="_blank" rel="noopener">rules and dress code</a> with your teen? Then you're ready. About 10 minutes, all on this page. You can register several students in one application.</p>
 </section>
 
-<ol class="stepper" aria-label="Registration steps">
-  <li id="s1" class="on" aria-current="step"><b>1</b>Application</li>
-  <li id="s2"><b>2</b>Payment</li>
-  <li id="s3"><b>3</b>Done</li>
-</ol>
+<div class="progress" id="progress">
+  <ol class="stepper" aria-label="Registration steps">
+    <li id="s1" class="on" aria-current="step"><span class="lbl"><b>1</b>Application <em id="pct"></em></span><span class="track"><span class="fill" id="fill1"></span></span></li>
+    <li id="s2"><span class="lbl"><b>2</b>Payment</span><span class="track"><span class="fill"></span></span></li>
+    <li id="s3"><span class="lbl"><b>3</b>Done</span><span class="track"><span class="fill"></span></span></li>
+  </ol>
+</div>
 
 <!-- ===== STEP 1: APPLICATION (answers go to the church Google Sheet) ===== -->
 <form id="app" class="app" novalidate>
@@ -153,11 +155,19 @@
 </div>
 
 <style>
-.stepper{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 16px;flex-wrap:wrap}
-.stepper li{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;color:var(--muted)}
-.stepper b{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--sand);color:var(--ink-deep);font-size:14px}
-.stepper li.on{color:var(--ink);border-color:var(--ink)}.stepper li.on b{background:var(--gold)}
-.stepper li.ok b{background:var(--slate);color:#fff}
+.progress{position:sticky;top:73px;z-index:15;background:rgba(246,242,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -24px 16px;padding:10px 24px 12px}
+.progress.stuck{border-bottom:1px solid #E4DCC8}
+.stepper{list-style:none;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;padding:0;margin:0;max-width:860px}
+.stepper li{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lbl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.lbl b{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--sand);color:var(--ink-deep);font-size:12px;flex:none}
+.lbl em{font-style:normal;font-weight:500;color:var(--muted)}
+.track{display:block;height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.fill{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s ease}
+.stepper li.on .lbl{color:var(--ink-deep)}.stepper li.on .lbl b{background:var(--gold)}
+.stepper li.ok .lbl b{background:var(--slate);color:#fff}.stepper li.ok .fill{width:100%;background:var(--slate)}
+.stepper li#s2.on .fill{width:50%}
+@media (max-width:640px){.progress{top:73px}.lbl{font-size:13px}}
 .app{display:grid;gap:16px;max-width:860px}
 .app-card{background:#fff;border:1px solid var(--line);padding:28px}
 .app-card h3{font-size:22px;margin-bottom:16px}
@@ -228,7 +238,7 @@
   function addStudent(data) {
     const node = tpl.content.firstElementChild.cloneNode(true);
     if (data) node.querySelectorAll('[data-k]').forEach(el => { if (data[el.dataset.k] != null) el.value = data[el.dataset.k]; });
-    node.querySelector('.remove').onclick = () => { node.remove(); renumber(); save(); };
+    node.querySelector('.remove').onclick = () => { node.remove(); renumber(); save(); progress(); };
     const bd = node.querySelector('[data-k="birthdate"]'), w = node.querySelector('.age-warn');
     const check = () => { const a = ageOn(bd.value); w.hidden = a === null || (a >= 13 && a <= 17);
       if (!w.hidden) w.textContent = 'This student will be ' + a + ' on June 21, 2027. TBA is for ages 13 to 17. You can still apply; the director will contact you.'; };
@@ -237,7 +247,7 @@
   }
   document.getElementById('addStudent').onclick = () => {
     if (list.children.length >= 6) return;
-    addStudent(); list.lastElementChild.querySelector('input').focus(); save();
+    addStudent(); list.lastElementChild.querySelector('input').focus(); save(); progress();
   };
 
   function collect() {
@@ -278,13 +288,24 @@
     nm.querySelectorAll('[data-req]').forEach(el => { el.required = no; if (!no) el.classList.remove('bad'); });
   }
   form.querySelectorAll('[name=member]').forEach(r => r.addEventListener('change', syncMember));
+  const fill1 = document.getElementById('fill1'), pct = document.getElementById('pct');
+  function progress() {
+    const req = [...form.querySelectorAll('[required]')].filter(el => !(el.type === 'radio' && el !== form.querySelector('[name="' + el.name + '"]')));
+    const ok = req.filter(el => el.type === 'radio' ? form.querySelector('[name="' + el.name + '"]:checked')
+      : el.type === 'checkbox' ? el.checked : el.value.trim()).length;
+    const p = req.length ? Math.round(ok / req.length * 100) : 0;
+    fill1.style.width = p + '%'; pct.textContent = form.hidden ? '' : p + '%';
+  }
+  form.addEventListener('input', progress); form.addEventListener('change', progress);
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 74), { passive: true });
   form.addEventListener('input', save); form.addEventListener('change', save);
 
   function showPay() {
     const f = document.getElementById('payFrame');
     if (!f.src) f.src = f.dataset.src;
     form.hidden = true; document.getElementById('skipPay').hidden = true;
-    pay.hidden = false; go(1);
+    pay.hidden = false; go(1); progress();
     pay.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   document.getElementById('goPay').onclick = e => { e.preventDefault(); showPay(); };
@@ -321,7 +342,7 @@
     } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send application and continue to payment'; }
   });
 
-  restore(); syncMember();
+  restore(); syncMember(); progress();
 }
 </script>
 
