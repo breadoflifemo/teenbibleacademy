@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- EACH YEAR: replace https://sites.subsplash.com/form/0ff6e4f0-80d2-4c67-ab00-499a0f58a203?embed=1&custom_path=-7G6B46 (the Subsplash form embed address: https://sites.subsplash.com/form/FORM-ID?embed=1&custom_path=-7G6B46) and PAYMENT_LINK (the Subsplash event registration). In the form settings, set the after-submit redirect to PAYMENT_LINK so payment opens in the same frame. -->
+<!-- EACH YEAR: in the script near the bottom, APPLY_URL = the Google Apps Script web app (/exec); in the payment iframe, data-src = the Subsplash event address + "/register". -->
 
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
@@ -208,7 +208,7 @@
 <script>
 {
   // EACH YEAR: APPLY_URL = the Google Apps Script web app URL (ends in /exec);
-  // PAYMENT_LINK (in the payment iframe above) = the Subsplash event registration link.
+  // Payment iframe data-src (above) = the Subsplash event address + "/register".
   const APPLY_URL = 'https://script.google.com/macros/s/AKfycbxOcv5IUXUYcPdnduU3lu7IPGgPh1_KgY5nNDuP7ZkKFn9LHUle9BlouEs75MqxVQNEHA/exec';
   const DRAFT = 'tba2027-draft';
 
