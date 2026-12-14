@@ -52,6 +52,7 @@
 
 <!-- ===== STEP 1: APPLICATION (answers go to the church Google Sheet) ===== -->
 <form id="app" class="app" novalidate>
+  <p id="fullNote" class="app-full" hidden><strong>TBA 2027 is full.</strong> You can still apply to join the waitlist, and we'll contact you if a spot opens. No payment is needed now.</p>
   <div class="card app-card">
     <p class="app-note"><strong>No housing is provided.</strong> Students from out of town need a family member or friend to host them, and someone to drive them to classes in the morning and pick them up after the afternoon workshops.</p>
     <fieldset class="q">
@@ -144,6 +145,12 @@
   <div class="reg-help"><button class="btn btn-dark" id="finishBtn" type="button">I've paid: finish</button></div>
 </section>
 
+<section id="waitDone" class="card gold" hidden style="margin-top:16px">
+  <h3>You're on the waitlist.</h3>
+  <p>Thank you for applying. TBA 2027 is full right now, so we've added your application to the waitlist. If a spot opens, we'll contact you with a link to pay. Questions? Call Natalia at (904) 294-0020.</p>
+  <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a></div>
+</section>
+
 <section id="done" class="card gold" hidden style="margin-top:16px">
   <h3>You're all set. Thank you!</h3>
   <p>You'll get a payment receipt by email from Subsplash. If you chose 2 or 3 payments, we'll text or email you before each one is due. Questions? Call Natalia at (904) 294-0020.</p>
@@ -196,6 +203,7 @@
 .age-warn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#FFF3C4;color:#5A4500;font-size:15px}
 .add{justify-self:start}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.app-full{margin:0;padding:16px 20px;border-radius:16px;background:#FFF3C4;border:1px solid #E5C65A;color:#4A3B00}
 .app-err{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:#FCE8E6;color:#8C1D18;font-weight:600}
 .small{font-size:14px;color:var(--muted);margin:12px 0 0}
 .reg-frame{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
@@ -334,13 +342,26 @@
       const res = await r.json();
       if (!res.ok) throw new Error(res.error || 'Not saved');
       try { localStorage.removeItem(DRAFT); } catch (x) {}
-      showPay();
+      if (res.waitlist) {
+        form.hidden = true; document.getElementById('skipPay').hidden = true;
+        const w = document.getElementById('waitDone'); w.hidden = false; go(2); progress();
+        w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else showPay();
     } catch (x) {
       err.textContent = (x && x.message && x.message !== 'Failed to fetch' ? x.message + ' ' : '') +
         'Your application was not sent. Please try again, or call Natalia at (904) 294-0020.';
       err.hidden = false;
-    } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send application and continue to payment'; }
+    } finally { sendBtn.disabled = false; sendBtn.textContent = isFull ? 'Join the waitlist' : 'Send application and continue to payment'; }
   });
+
+  let isFull = false;
+  fetch(APPLY_URL).then(r => r.json()).then(st => {
+    if (!st || !st.full) return;
+    isFull = true;
+    document.getElementById('fullNote').hidden = false;
+    sendBtn.textContent = 'Join the waitlist';
+    steps[1].querySelector('.lbl').lastChild.textContent = 'Waitlist';
+  }).catch(() => {});
 
   restore(); syncMember(); progress();
 }
