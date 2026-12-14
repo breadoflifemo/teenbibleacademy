@@ -39,7 +39,7 @@
 <section class="banner" style="padding-bottom:32px">
   <p class="eyebrow">Teen Bible Academy 2027</p>
   <h1 style="font-size:clamp(40px,5vw,70px)">Register for <span class="hl">TBA 2027</span></h1>
-  <p class="lead">Have you read the <a href="rules.html" target="_blank" rel="noopener">rules and dress code</a> with your teen? Then you're ready. About 10 minutes per student, all on this page. (The rules link opens in a new tab, so nothing you type here is lost.)</p>
+  <p class="lead">Have you read the <a href="rules.html" target="_blank" rel="noopener">rules and dress code</a> with your teen? Then you're ready. About 10 minutes, all on this page. You can register several students in one application.</p>
 </section>
 
 <ol class="stepper" aria-label="Registration steps">
@@ -48,21 +48,102 @@
   <li id="s3"><b>3</b>Done</li>
 </ol>
 
-<p id="note" class="reg-note" role="status" hidden></p>
+<!-- ===== STEP 1: APPLICATION (answers go to the church Google Sheet) ===== -->
+<form id="app" class="app" novalidate>
+  <div class="card app-card">
+    <p class="app-note"><strong>No housing is provided.</strong> Students from out of town need a family member or friend to host them, and someone to drive them to classes in the morning and pick them up after the afternoon workshops.</p>
+    <fieldset class="q">
+      <legend>Is your family a member of Bread of Life Church? <i>*</i></legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="member" value="Yes" required> Yes</label>
+        <label class="choice"><input type="radio" name="member" value="No"> No</label>
+      </div>
+    </fieldset>
+  </div>
 
-<div class="reg-frame">
-  <iframe id="regFrame" title="TBA 2027 registration" src="https://sites.subsplash.com/form/0ff6e4f0-80d2-4c67-ab00-499a0f58a203?embed=1&custom_path=-7G6B46" allow="payment" loading="eager"></iframe>
-</div>
+  <div class="card app-card">
+    <h3>Parent or guardian</h3>
+    <div class="grid2">
+      <label class="f">First name <i>*</i><input name="p_first" autocomplete="given-name" required></label>
+      <label class="f">Last name <i>*</i><input name="p_last" autocomplete="family-name" required></label>
+      <label class="f">Email <i>*</i><input name="p_email" type="email" autocomplete="email" required></label>
+      <label class="f">Parent's cell phone <i>*</i><input name="p_cell" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    </div>
+    <label class="check"><input type="checkbox" name="okToText"> <span>Yes, Teen Bible Academy at Bread of Life Church may text me reminders, including payment reminders. Message and data rates may apply. Reply STOP to opt out.</span></label>
+    <fieldset class="q">
+      <legend>Language for texts</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="lang" value="EN" checked> English</label>
+        <label class="choice"><input type="radio" name="lang" value="RU"> Русский</label>
+      </div>
+    </fieldset>
+    <div class="grid2">
+      <label class="f span2">Street address <i>*</i><input name="p_address" autocomplete="address-line1" required></label>
+      <label class="f">Apartment, suite, etc.<input name="p_apt" autocomplete="address-line2"></label>
+      <label class="f">City <i>*</i><input name="p_city" autocomplete="address-level2" required></label>
+      <label class="f">State <i>*</i><input name="p_state" autocomplete="address-level1" required></label>
+      <label class="f">ZIP <i>*</i><input name="p_zip" autocomplete="postal-code" inputmode="numeric" required></label>
+    </div>
+    <h4>Emergency contact (someone other than you)</h4>
+    <div class="grid2">
+      <label class="f">Name <i>*</i><input name="e_name" required></label>
+      <label class="f">Phone <i>*</i><input name="e_phone" type="tel" inputmode="tel" required></label>
+    </div>
+  </div>
+
+  <div id="students"></div>
+  <button type="button" class="btn btn-line add" id="addStudent">+ Add another student</button>
+
+  <div class="card app-card">
+    <h3>Agreement</h3>
+    <label class="check"><input type="checkbox" name="agree" required> <span>I certify that all information on this application is true and complete. I have read and agree to the <a href="rules.html" target="_blank" rel="noopener">Teen Bible Academy rules</a>, including the refund policy. <i>*</i></span></label>
+    <label class="f">Parent's full name as signature <i>*</i><input name="signature" autocomplete="name" required></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="err" class="app-err" role="alert" hidden></p>
+    <div class="btns"><button class="btn btn-dark" id="sendBtn" type="submit">Send application and continue to payment</button></div>
+    <p class="small">Your answers are saved on this device until you send them, so a refresh won't lose them.</p>
+  </div>
+</form>
+
+<template id="studentTpl">
+  <div class="card app-card student">
+    <div class="student-head"><h3>Student <span class="n"></span></h3><button type="button" class="linkbtn remove">Remove</button></div>
+    <div class="grid2">
+      <label class="f">First name <i>*</i><input data-k="first" required></label>
+      <label class="f">Last name <i>*</i><input data-k="last" required></label>
+      <label class="f">Student's phone (if any)<input data-k="phone" type="tel" inputmode="tel"></label>
+      <label class="f">Birthdate <i>*</i><input data-k="birthdate" type="date" min="2007-01-01" max="2016-12-31" required></label>
+      <label class="f">Gender <i>*</i><select data-k="gender" required><option value="">Choose</option><option>Male</option><option>Female</option></select></label>
+      <label class="f">T-shirt size <i>*</i><select data-k="size" required><option value="">Choose</option><option>X-Small</option><option>Small</option><option>Medium</option><option>Large</option><option>X-Large</option><option>XX-Large</option></select></label>
+      <label class="f">Youth or adult sizes? <i>*</i><select data-k="fit" required><option value="">Choose</option><option>Youth</option><option>Adult</option></select></label>
+    </div>
+    <p class="age-warn" hidden></p>
+    <label class="f">Allergies or medical conditions (write "none" if none) <i>*</i><textarea data-k="medical" rows="2" maxlength="300" required></textarea></label>
+    <p class="sub">A little about you (the student answers these)</p>
+    <label class="f">Hobbies or interests<textarea data-k="hobbies" rows="2" maxlength="300"></textarea></label>
+    <label class="f">What are your special talents?<textarea data-k="talents" rows="2" maxlength="300"></textarea></label>
+    <label class="f">What are you passionate about?<textarea data-k="passion" rows="2" maxlength="300"></textarea></label>
+    <label class="f">What are your life goals? Where do you see yourself in the future?<textarea data-k="goals" rows="2" maxlength="300"></textarea></label>
+    <label class="f">Describe yourself in three words<input data-k="words" maxlength="100"></label>
+    <label class="f">Your favorite Bible verse<textarea data-k="verse" rows="2" maxlength="300"></textarea></label>
+  </div>
+</template>
+
+<!-- ===== STEP 2: PAYMENT (Subsplash event) ===== -->
+<section id="pay" hidden>
+  <p class="reg-note" role="status">Application received. Now complete the payment below. Use the same parent name and email, and add each student.</p>
+  <div class="reg-frame"><iframe id="payFrame" title="TBA 2027 payment" data-src="PAYMENT_LINK" allow="payment"></iframe></div>
+  <div class="reg-help"><button class="btn btn-dark" id="finishBtn" type="button">I've paid: finish</button></div>
+</section>
 
 <section id="done" class="card gold" hidden style="margin-top:16px">
   <h3>You're all set. Thank you!</h3>
-  <p>Check your email for the application and payment receipts. If you chose split payments, we'll remind you before each one is due. Questions? Call Natalia at (904) 294-0020.</p>
+  <p>You'll get a payment receipt by email from Subsplash. If you chose split payments, we'll remind you before each one is due. Questions? Call Natalia at (904) 294-0020.</p>
   <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a></div>
 </section>
 
-<div class="reg-help">
-  <button class="btn btn-line" id="finishBtn" type="button" hidden>I've paid: finish</button>
-  <p>Already sent the application but didn't finish paying? <a href="PAYMENT_LINK" rel="noopener">Go straight to payment</a>.</p>
+<div class="reg-help" id="skipPay">
+  <p>Already sent the application but didn't finish paying? <a href="#pay" id="goPay">Go straight to payment</a>.</p>
 </div>
 
 <style>
@@ -71,6 +152,36 @@
 .stepper b{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--sand);color:var(--ink-deep);font-size:14px}
 .stepper li.on{color:var(--ink);border-color:var(--ink)}.stepper li.on b{background:var(--gold)}
 .stepper li.ok b{background:var(--slate);color:#fff}
+.app{display:grid;gap:16px;max-width:860px}
+.app-card{background:#fff;border:1px solid var(--line);padding:28px}
+.app-card h3{font-size:22px;margin-bottom:16px}
+.app-card h4{font-family:var(--display);font-size:17px;margin:24px 0 8px}
+.app-note{margin:0 0 20px;padding:14px 18px;background:var(--cream);border-radius:16px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.span2{grid-column:1/-1}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.app-card{padding:22px 18px}}
+.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
+.grid2 .f{margin-top:0}
+.f i,.q i,.check i{color:#B3261E;font-style:normal}
+.f input,.f select,.f textarea{display:block;margin-top:6px;font:inherit;font-weight:400;font-size:17px;color:var(--ink-deep);background:#FBFAF6;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.f textarea{resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--slate);box-shadow:0 0 0 3px rgba(75,102,145,.2);background:#fff}
+.bad{border-color:#B3261E !important}
+.q{border:0;padding:0;margin:16px 0 0}
+.q legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;min-height:44px}
+.choice:has(input:checked){border-color:var(--ink);background:#FFF8E1}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.5;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--slate)}
+.student-head{display:flex;justify-content:space-between;align-items:baseline}
+.linkbtn{background:none;border:0;color:var(--slate);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+.sub{margin:24px 0 0;font-weight:700;font-family:var(--display);font-size:17px}
+.age-warn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#FFF3C4;color:#5A4500;font-size:15px}
+.add{justify-self:start}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.app-err{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:#FCE8E6;color:#8C1D18;font-weight:600}
+.small{font-size:14px;color:var(--muted);margin:12px 0 0}
 .reg-frame{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
 .reg-frame iframe{display:block;width:100%;height:min(1400px,85vh);min-height:640px;border:0}
 .reg-note{background:#EAF0E2;border:1px solid #B9CBA0;color:#2F4A1A;border-radius:16px;padding:14px 18px;margin:0 0 16px;font-weight:600}
@@ -80,39 +191,122 @@
 
 <script>
 {
-  // The application loads in the frame. When the parent submits it, Subsplash
-  // opens the payment page in the same frame (set this in the form's settings),
-  // and the frame "load" event tells us the step changed.
-  const f = document.getElementById('regFrame');
+  // EACH YEAR: APPLY_URL = the Google Apps Script web app URL (ends in /exec);
+  // PAYMENT_LINK (in the payment iframe above) = the Subsplash event registration link.
+  const APPLY_URL = 'APPS_SCRIPT_URL';
+  const DRAFT = 'tba2027-draft';
+
+  const form = document.getElementById('app');
+  const list = document.getElementById('students');
+  const tpl = document.getElementById('studentTpl');
+  const err = document.getElementById('err');
+  const sendBtn = document.getElementById('sendBtn');
   const steps = ['s1','s2','s3'].map(id => document.getElementById(id));
-  const note = document.getElementById('note');
-  const fin = document.getElementById('finishBtn');
-  const done = document.getElementById('done');
-  let loads = 0;
-  const go = n => {
-    steps.forEach((s,i) => {
-      s.classList.toggle('on', i === n);
-      s.classList.toggle('ok', i < n);
-      if (i === n) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current');
+  const pay = document.getElementById('pay'), done = document.getElementById('done');
+
+  const go = n => steps.forEach((s,i) => {
+    s.classList.toggle('on', i === n); s.classList.toggle('ok', i < n);
+    if (i === n) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current');
+  });
+
+  function ageOn(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return null;
+    let a = 2027 - +m[1]; if (+m[2] > 6 || (+m[2] === 6 && +m[3] > 21)) a--; return a;
+  }
+  function renumber() {
+    [...list.children].forEach((c,i) => {
+      c.querySelector('.n').textContent = i + 1;
+      c.querySelector('.remove').hidden = list.children.length === 1;
     });
+  }
+  function addStudent(data) {
+    const node = tpl.content.firstElementChild.cloneNode(true);
+    if (data) node.querySelectorAll('[data-k]').forEach(el => { if (data[el.dataset.k] != null) el.value = data[el.dataset.k]; });
+    node.querySelector('.remove').onclick = () => { node.remove(); renumber(); save(); };
+    const bd = node.querySelector('[data-k="birthdate"]'), w = node.querySelector('.age-warn');
+    const check = () => { const a = ageOn(bd.value); w.hidden = a === null || (a >= 13 && a <= 17);
+      if (!w.hidden) w.textContent = 'This student will be ' + a + ' on June 21, 2027. TBA is for ages 13 to 17. You can still apply; the director will contact you.'; };
+    bd.addEventListener('change', check); check();
+    list.appendChild(node); renumber();
+  }
+  document.getElementById('addStudent').onclick = () => {
+    if (list.children.length >= 6) return;
+    addStudent(); list.lastElementChild.querySelector('input').focus(); save();
   };
-  f.addEventListener('load', () => {
-    loads++;
-    if (loads === 2) {
-      go(1);
-      note.textContent = 'Application received. Now complete the payment below.';
-      note.hidden = false; fin.hidden = false;
-      f.scrollIntoView({behavior:'smooth', block:'start'});
-    } else if (loads >= 4) {
-      fin.textContent = 'Finish';
+
+  function collect() {
+    const v = n => (form.elements[n] && form.elements[n].value || '').trim();
+    return {
+      member: (form.querySelector('[name=member]:checked') || {}).value || '',
+      parent: { first: v('p_first'), last: v('p_last'), email: v('p_email'), cell: v('p_cell'),
+        address: v('p_address'), apt: v('p_apt'), city: v('p_city'), state: v('p_state'), zip: v('p_zip') },
+      okToText: form.elements.okToText.checked,
+      lang: (form.querySelector('[name=lang]:checked') || {}).value || 'EN',
+      emergency: { name: v('e_name'), phone: v('e_phone') },
+      students: [...list.children].map(c => {
+        const o = {}; c.querySelectorAll('[data-k]').forEach(el => o[el.dataset.k] = el.value.trim()); return o; }),
+      agree: form.elements.agree.checked, signature: v('signature'), website: v('website')
+    };
+  }
+  function save() { try { localStorage.setItem(DRAFT, JSON.stringify(collect())); } catch (e) {} }
+  function restore() {
+    let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
+    if (!d) { addStudent(); return; }
+    const set = (n, val) => { if (form.elements[n] && val != null) form.elements[n].value = val; };
+    if (d.member) { const r = form.querySelector('[name=member][value="' + d.member + '"]'); if (r) r.checked = true; }
+    const p = d.parent || {};
+    set('p_first', p.first); set('p_last', p.last); set('p_email', p.email); set('p_cell', p.cell);
+    set('p_address', p.address); set('p_apt', p.apt); set('p_city', p.city); set('p_state', p.state); set('p_zip', p.zip);
+    form.elements.okToText.checked = !!d.okToText;
+    const l = form.querySelector('[name=lang][value="' + (d.lang || 'EN') + '"]'); if (l) l.checked = true;
+    set('e_name', (d.emergency || {}).name); set('e_phone', (d.emergency || {}).phone);
+    set('signature', d.signature);
+    (d.students && d.students.length ? d.students : [null]).forEach(addStudent);
+  }
+  form.addEventListener('input', save); form.addEventListener('change', save);
+
+  function showPay() {
+    const f = document.getElementById('payFrame');
+    if (!f.src) f.src = f.dataset.src;
+    form.hidden = true; document.getElementById('skipPay').hidden = true;
+    pay.hidden = false; go(1);
+    pay.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('goPay').onclick = e => { e.preventDefault(); showPay(); };
+  document.getElementById('finishBtn').onclick = () => {
+    pay.hidden = true; done.hidden = false; go(2);
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.hidden = true;
+    form.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+    const missing = [...form.querySelectorAll('[required]')].filter(el =>
+      el.type === 'radio' ? !form.querySelector('[name="' + el.name + '"]:checked')
+      : el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    const email = form.elements.p_email;
+    if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) missing.push(email);
+    if (missing.length) {
+      missing.forEach(el => (el.type === 'radio' || el.type === 'checkbox' ? el.closest('fieldset,label') : el).classList.add('bad'));
+      err.textContent = 'Please fill in the highlighted fields.'; err.hidden = false;
+      missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+    try {
+      const r = await fetch(APPLY_URL, { method: 'POST', body: JSON.stringify(collect()) });
+      const res = await r.json();
+      if (!res.ok) throw new Error(res.error || 'Not saved');
+      try { localStorage.removeItem(DRAFT); } catch (x) {}
+      showPay();
+    } catch (x) {
+      err.textContent = (x && x.message && x.message !== 'Failed to fetch' ? x.message + ' ' : '') +
+        'Your application was not sent. Please try again, or call Natalia at (904) 294-0020.';
+      err.hidden = false;
+    } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send application and continue to payment'; }
   });
-  fin.addEventListener('click', () => {
-    go(2);
-    note.hidden = true; fin.hidden = true;
-    f.parentElement.hidden = true; done.hidden = false;
-    done.scrollIntoView({behavior:'smooth', block:'start'});
-  });
+
+  restore();
 }
 </script>
 
