@@ -59,6 +59,12 @@
         <label class="choice"><input type="radio" name="member" value="No"> No</label>
       </div>
     </fieldset>
+    <div id="nonMember" hidden>
+      <label class="f">Your church name, city and state <i>*</i><input name="c_church" data-req></label>
+      <label class="f">Your pastor's name and phone number <i>*</i><input name="c_pastor" data-req></label>
+      <label class="f">Where will your student stay during the program? <i>*</i><input name="c_housing" data-req placeholder="Home, or with family nearby"></label>
+    </div>
+    <label class="f">How did you hear about Teen Bible Academy?<input name="c_heard"></label>
   </div>
 
   <div class="card app-card">
@@ -240,6 +246,7 @@
       member: (form.querySelector('[name=member]:checked') || {}).value || '',
       parent: { first: v('p_first'), last: v('p_last'), email: v('p_email'), cell: v('p_cell'),
         address: v('p_address'), apt: v('p_apt'), city: v('p_city'), state: v('p_state'), zip: v('p_zip') },
+      church: { name: v('c_church'), pastor: v('c_pastor'), housing: v('c_housing'), heard: v('c_heard') },
       okToText: form.elements.okToText.checked,
       lang: (form.querySelector('[name=lang]:checked') || {}).value || 'EN',
       emergency: { name: v('e_name'), phone: v('e_phone') },
@@ -257,12 +264,20 @@
     const p = d.parent || {};
     set('p_first', p.first); set('p_last', p.last); set('p_email', p.email); set('p_cell', p.cell);
     set('p_address', p.address); set('p_apt', p.apt); set('p_city', p.city); set('p_state', p.state); set('p_zip', p.zip);
+    const c = d.church || {}; set('c_church', c.name); set('c_pastor', c.pastor); set('c_housing', c.housing); set('c_heard', c.heard);
     form.elements.okToText.checked = !!d.okToText;
     const l = form.querySelector('[name=lang][value="' + (d.lang || 'EN') + '"]'); if (l) l.checked = true;
     set('e_name', (d.emergency || {}).name); set('e_phone', (d.emergency || {}).phone);
     set('signature', d.signature);
     (d.students && d.students.length ? d.students : [null]).forEach(addStudent);
   }
+  const nm = document.getElementById('nonMember');
+  function syncMember() {
+    const no = (form.querySelector('[name=member]:checked') || {}).value === 'No';
+    nm.hidden = !no;
+    nm.querySelectorAll('[data-req]').forEach(el => { el.required = no; if (!no) el.classList.remove('bad'); });
+  }
+  form.querySelectorAll('[name=member]').forEach(r => r.addEventListener('change', syncMember));
   form.addEventListener('input', save); form.addEventListener('change', save);
 
   function showPay() {
@@ -306,7 +321,7 @@
     } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send application and continue to payment'; }
   });
 
-  restore();
+  restore(); syncMember();
 }
 </script>
 
