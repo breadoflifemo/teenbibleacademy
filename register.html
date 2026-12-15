@@ -121,7 +121,7 @@
       <label class="f">First name <i>*</i><input data-k="first" required></label>
       <label class="f">Last name <i>*</i><input data-k="last" required></label>
       <label class="f">Student's phone (if any)<input data-k="phone" type="tel" inputmode="tel"></label>
-      <label class="f">Birthdate <i>*</i><input data-k="birthdate" type="date" min="2007-01-01" max="2016-12-31" required></label>
+      <label class="f">Birthdate <i>*</i><input data-k="birthdate" type="date" min="2007-01-01" max="2014-06-21" required></label>
       <label class="f">Gender <i>*</i><select data-k="gender" required><option value="">Choose</option><option>Male</option><option>Female</option></select></label>
       <label class="f">T-shirt size <i>*</i><select data-k="size" required><option value="">Choose</option><option>X-Small</option><option>Small</option><option>Medium</option><option>Large</option><option>X-Large</option><option>XX-Large</option></select></label>
       <label class="f">Youth or adult sizes? <i>*</i><select data-k="fit" required><option value="">Choose</option><option>Youth</option><option>Adult</option></select></label>
@@ -249,7 +249,11 @@
     node.querySelector('.remove').onclick = () => { node.remove(); renumber(); save(); progress(); };
     const bd = node.querySelector('[data-k="birthdate"]'), w = node.querySelector('.age-warn');
     const check = () => { const a = ageOn(bd.value); w.hidden = a === null || (a >= 13 && a <= 17);
-      if (!w.hidden) w.textContent = 'This student will be ' + a + ' on June 21, 2027. TBA is for ages 13 to 17. You can still apply; the director will contact you.'; };
+      bd.dataset.young = a !== null && a < 13 ? '1' : '';
+      if (w.hidden) return;
+      w.textContent = a < 13
+        ? 'This student will be ' + a + ' on June 21, 2027. Students must be at least 13 on the first day, so we can\'t accept this application.'
+        : 'This student will be ' + a + ' on June 21, 2027. TBA is for ages 13 to 17. You can still apply; the director will contact you.'; };
     bd.addEventListener('change', check); check();
     list.appendChild(node); renumber();
   }
@@ -329,11 +333,14 @@
     const missing = [...form.querySelectorAll('[required]')].filter(el =>
       el.type === 'radio' ? !form.querySelector('[name="' + el.name + '"]:checked')
       : el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    form.querySelectorAll('[data-k="birthdate"]').forEach(el => { if (el.dataset.young) missing.push(el); });
     const email = form.elements.p_email;
     if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) missing.push(email);
     if (missing.length) {
       missing.forEach(el => (el.type === 'radio' || el.type === 'checkbox' ? el.closest('fieldset,label') : el).classList.add('bad'));
-      err.textContent = 'Please fill in the highlighted fields.'; err.hidden = false;
+      err.textContent = [...form.querySelectorAll('[data-k="birthdate"]')].some(el => el.dataset.young)
+        ? 'A student is under 13 on June 21, 2027. Please remove that student to continue.'
+        : 'Please fill in the highlighted fields.'; err.hidden = false;
       missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…';

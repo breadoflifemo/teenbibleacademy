@@ -116,6 +116,7 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:44px}
 .price{font-family:var(--display);font-weight:800;font-size:56px;letter-spacing:-.02em;line-height:1.1;margin-top:12px}
 .price-note{font-size:14px;color:var(--muted)}
+.price .per{font-size:18px;font-weight:700;letter-spacing:0;margin-left:6px;color:var(--muted)}
 .card.outline{border:2px solid var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
 .row .card{flex:1 1 420px}
