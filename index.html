@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -294,7 +294,7 @@ const GALLERY = [
   nums.forEach(n => io2.observe(n));
   // fade-up on scroll
   if (still) return;
-  const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details, .gal-card');
+  const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details');
   els.forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));

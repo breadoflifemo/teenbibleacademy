@@ -236,6 +236,6 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.gal-btn,.gal-cap{transform:none}}
 /* Phones: natural momentum swiping (no snapping, which made swipes stick) */
 @media (pointer:coarse){
-  .gal-track{scroll-snap-type:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .gal-track{scroll-snap-type:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .gal-card{scroll-snap-align:none}
 }
