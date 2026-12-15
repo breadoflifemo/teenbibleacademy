@@ -259,3 +259,5 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 .per-week{display:inline-block;margin:6px 0 8px;background:var(--cream);color:var(--ink-deep);font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px}
 .card.sand p,.trip-body p,.card p{text-wrap:pretty}
 .card.sand p{font-size:17px;font-weight:500}
+.stats b,.stats div:nth-child(2) b{color:var(--slate)}
+.prices .card,.prices .card.outline{border:1.5px solid rgba(75,102,145,.7)}
