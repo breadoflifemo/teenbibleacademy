@@ -114,16 +114,16 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 
 /* Pricing */
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:44px}
-.price{font-family:var(--display);font-weight:800;font-size:56px;letter-spacing:-.02em;line-height:1.1;margin-top:12px}
+.price{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.02em;line-height:1.1;margin-top:12px}
 .price-note{font-size:14px;color:var(--muted)}
 .price .per{font-size:18px;font-weight:700;letter-spacing:0;margin-left:6px;color:var(--muted)}
 .card.outline{border:2px solid var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
 .row .card{flex:1 1 420px}
 .card.sand{background:var(--sand)}.card.sand p{color:#3A3A3C}
-.howto{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;counter-reset:s}
-.howto li{counter-increment:s;font-size:15px;line-height:1.5}
-.howto li::before{content:counter(s);display:block;font-family:var(--display);font-weight:800;font-size:32px}
+.howto{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr;gap:14px;counter-reset:s}
+.howto li{counter-increment:s;font-size:17px;font-weight:500;line-height:1.5;display:grid;grid-template-columns:40px 1fr;align-items:baseline;text-wrap:pretty}
+.howto li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
 
 /* FAQ */
 .faq{display:flex;flex-wrap:wrap;gap:48px}
@@ -255,3 +255,7 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 .dark-trip .photo::before{color:#DCE4F0}
 .trip-when{font-weight:600}
 @media (max-width:800px){.trip-grid{grid-template-columns:1fr}}
+
+.per-week{display:inline-block;margin:6px 0 8px;background:var(--cream);color:var(--ink-deep);font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px}
+.card.sand p,.trip-body p,.card p{text-wrap:pretty}
+.card.sand p{font-size:17px;font-weight:500}
