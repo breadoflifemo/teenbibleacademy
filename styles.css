@@ -239,3 +239,19 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
   .gal-track{scroll-snap-type:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .gal-card{scroll-snap-align:none}
 }
+
+/* Trips */
+.trip-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.trip{background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+@media (hover:hover){.trip:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(67,67,69,.12)}}
+.trip .photo{aspect-ratio:16/10;border-radius:0}
+.trip-body{padding:28px 30px 32px}
+.trip-body h3{margin-top:14px;font-size:clamp(22px,2.2vw,28px)}
+.trip-body p{color:var(--gray);margin:10px 0 0;font-size:16px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink-deep);font-weight:700;font-size:13px;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+.dark-trip{background:var(--slate);color:#fff}
+.dark-trip .trip-body p{color:#E6EBF4}
+.dark-trip .photo{background:#3E5679}
+.dark-trip .photo::before{color:#DCE4F0}
+.trip-when{font-weight:600}
+@media (max-width:800px){.trip-grid{grid-template-columns:1fr}}

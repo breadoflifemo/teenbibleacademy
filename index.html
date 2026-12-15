@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -126,6 +126,35 @@
 </section>
 
 
+<section class="section trips" id="trips">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Trips</p><h2>Two trips you won't forget.</h2></div>
+      <p>Part of the summer happens on the road: one trip close to home, one across the country.</p>
+    </div>
+    <div class="trip-grid">
+      <article class="trip">
+        <div class="photo" data-label="Trip photo: Sight &amp; Sound, Branson"><img src="images/trip-daniel.jpg" alt="TBA students at Sight &amp; Sound Theatres in Branson" onerror="this.remove()"></div>
+        <div class="trip-body">
+          <span class="tag">Local trip · Branson, MO</span>
+          <h3>DANIEL at Sight &amp; Sound Theatres</h3>
+          <p>A brand-new stage musical about Daniel, the young man who stayed faithful to God in Babylon, through the fiery furnace and the lions' den. A huge stage and a story every teen at TBA will recognize.</p>
+          <p class="trip-when"><span class="tbd">[Date of the trip]</span></p>
+        </div>
+      </article>
+      <article class="trip dark-trip">
+        <div class="photo" data-label="Trip photo: CHOSEN conference"><img src="images/trip-chosen.jpg" alt="Teens worshiping at the CHOSEN conference" onerror="this.remove()"></div>
+        <div class="trip-body">
+          <span class="tag">National trip · Jacksonville, FL</span>
+          <h3>CHOSEN National Teens Conference</h3>
+          <p>A national gathering of teens for worship, teaching and friendships from churches across the country. <span class="tbd">[One or two sentences about CHOSEN]</span></p>
+          <p class="trip-when"><span class="tbd">[Dates, travel and whether the cost is included]</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="gallery" id="life" aria-label="Photos from past summers">
   <div class="wrap gal-head">
     <div><p class="eyebrow">Life at TBA</p><h2>Summer, unfiltered.</h2><p class="lead" style="margin-top:12px">Swipe through a few moments from past summers. Tap any photo to see it big.</p></div>
@@ -169,7 +198,7 @@
     <div class="row">
       <div class="card sand">
         <strong>Tuition covers</strong>
-        <p>Curriculum, workshops, T-shirt, notebook, lunch and snacks every day, and the field trip. The price includes a $50 non-refundable application fee.</p>
+        <p>Curriculum, workshops, T-shirt, notebook, lunch and snacks every day, and the Sight &amp; Sound trip <span class="tbd">[and CHOSEN?]</span>. The price includes a $50 non-refundable application fee.</p>
       </div>
       <div class="card gold" id="register">
         <strong>How to register</strong>
@@ -294,7 +323,7 @@ const GALLERY = [
   nums.forEach(n => io2.observe(n));
   // fade-up on scroll
   if (still) return;
-  const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details');
+  const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details, .trip');
   els.forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
