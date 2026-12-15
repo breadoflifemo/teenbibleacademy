@@ -25,6 +25,7 @@
     <a class="brand" href="index.html"><img src="images/logo.png" alt="" onerror="this.outerHTML='<span class=&quot;logo-fallback&quot;></span>'"><span>Teen Bible Academy</span></a>
     <div class="nav-links">
       <a href="#program">Program</a>
+      <a href="#life">Photos</a>
       <a href="#admissions">Admissions</a>
       <a href="rules.html">Rules</a>
       <a href="staff.html">Staff</a>
@@ -34,7 +35,7 @@
     <details class="menu">
       <summary aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <div class="menu-panel">
-        <a href="#program">Program</a><a href="#admissions">Admissions</a><a href="rules.html">Rules</a><a href="staff.html">Staff</a><a href="#faq">FAQ</a><a href="register.html">Register</a>
+        <a href="#program">Program</a><a href="#life">Photos</a><a href="#admissions">Admissions</a><a href="rules.html">Rules</a><a href="staff.html">Staff</a><a href="#faq">FAQ</a><a href="register.html">Register</a>
       </div>
     </details>
   </nav>
@@ -70,6 +71,17 @@
 <div class="band" aria-label="Activities">
   <div class="band-track"><ul><li>Chapel</li><li>Choir</li><li>Woodshop</li><li>Cooking</li><li>Survival skills</li><li>Hair design</li><li>Mechanics</li><li>Outreach</li><li>Sports</li><li>Fishing</li><li>Field trip</li></ul><ul aria-hidden="true"><li>Chapel</li><li>Choir</li><li>Woodshop</li><li>Cooking</li><li>Survival skills</li><li>Hair design</li><li>Mechanics</li><li>Outreach</li><li>Sports</li><li>Fishing</li><li>Field trip</li></ul></div>
 </div>
+
+<section class="statement" aria-label="What TBA is about">
+  <p class="words wrap">Real friends. Real faith. Real skills. Three weeks you'll talk about all year, and a foundation you'll stand on for life.</p>
+</section>
+
+<section class="stats wrap" aria-label="TBA at a glance">
+  <div><b data-count="3">3</b><span>weeks of summer</span></div>
+  <div><b data-count="50">50</b><span>spots each year</span></div>
+  <div><b data-count="8">8</b><span>instructors</span></div>
+  <div><b>13–17</b><span>ages</span></div>
+</section>
 
 <section class="section" id="program">
   <div class="wrap">
@@ -112,6 +124,23 @@
     </div>
   </div>
 </section>
+
+
+<section class="gallery" id="life" aria-label="Photos from past summers">
+  <div class="wrap gal-head">
+    <div><p class="eyebrow">Life at TBA</p><h2>Summer, unfiltered.</h2><p class="lead" style="margin-top:12px">Swipe through a few moments from past summers. Tap any photo to see it big.</p></div>
+    <div class="gal-nav"><button type="button" class="round" id="galPrev" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="round" id="galNext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+  </div>
+  <ul class="gal-track" id="galTrack"></ul>
+  <div class="gal-dots" id="galDots" aria-hidden="true"></div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button type="button" class="round lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button type="button" class="round lb-prev" id="lbPrev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="round lb-next" id="lbNext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</dialog>
 
 <section class="section dark" id="day">
   <div class="wrap">
@@ -187,5 +216,89 @@
     <span>© 2027 Teen Bible Academy</span>
   </div>
 </footer>
+
+<script>
+/* GALLERY: each photo is images/gallery/NN.jpg. To add or change one, upload a JPG with that name
+   (about 1600 px on the long side). Slots without a photo show a placeholder until it's added. */
+const GALLERY = [
+  ['03','The whole crew'],['01','Coaster day'],['04','Worship nights'],['02','Bumper car chaos'],
+  ['06','The guys'],['07','Cooking workshop'],['05','Choir, ready for graduation'],['08','Woodshop'],
+  ['09','Leading worship'],['10','Game time'],['13','Solo moment'],['11','Lunch break'],
+  ['15','Graduation day'],['12','Field trip'],['16','Hands up'],['14','Fishing day']
+];
+(() => {
+  const track = document.getElementById('galTrack'), dots = document.getElementById('galDots');
+  GALLERY.forEach(([n, cap], i) => {
+    const li = document.createElement('li'); li.className = 'gal-card' + (i % 3 === 1 ? ' tall' : '');
+    li.innerHTML = '<button type="button" class="gal-btn" aria-label="Open photo: ' + cap + '">' +
+      '<span class="gal-ph"><span>Photo ' + n + '</span><small>' + cap + '</small></span>' +
+      '<img loading="lazy" src="images/gallery/' + n + '.jpg" alt="' + cap + '" onerror="this.remove()">' +
+      '</button><span class="gal-cap">' + cap + '</span>';
+    li.querySelector('button').onclick = () => openLb(i);
+    track.appendChild(li);
+    const d = document.createElement('i'); dots.appendChild(d);
+  });
+  const step = () => track.querySelector('.gal-card').getBoundingClientRect().width + 16;
+  document.getElementById('galPrev').onclick = () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' });
+  document.getElementById('galNext').onclick = () => track.scrollBy({ left: step() * 2, behavior: 'smooth' });
+  const mark = () => {
+    const i = Math.round(track.scrollLeft / step());
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === Math.min(i, GALLERY.length - 1)));
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
+
+  // lightbox (shows only slots that have a photo)
+  const lb = document.getElementById('lightbox'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  let cur = 0;
+  const has = i => !!track.children[i].querySelector('img');
+  function show(i) {
+    const n = GALLERY.length; let k = i, tries = 0;
+    while (!has((k + n) % n) && tries++ < n) k += (i >= cur ? 1 : -1);
+    cur = (k + n) % n; img.src = 'images/gallery/' + GALLERY[cur][0] + '.jpg'; img.alt = GALLERY[cur][1]; cap.textContent = GALLERY[cur][1];
+  }
+  function openLb(i) { if (!has(i)) return; cur = i; show(i); lb.showModal(); }
+  document.getElementById('lbClose').onclick = () => lb.close();
+  document.getElementById('lbPrev').onclick = () => show(cur - 1);
+  document.getElementById('lbNext').onclick = () => show(cur + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  let sx = null;
+  lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+})();
+
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // words light up as you scroll
+  const p = document.querySelector('.words');
+  if (p) {
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => '<span>' + w + '</span>').join(' ');
+    const ws = [...p.children];
+    const paint = () => {
+      const r = p.getBoundingClientRect(), vh = innerHeight;
+      const t = still ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const lit = Math.round(t * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('lit', i < lit));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true }); paint();
+  }
+  // count-up numbers
+  const nums = document.querySelectorAll('[data-count]');
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io2.unobserve(e.target);
+    const end = +e.target.dataset.count; if (still) return;
+    const t0 = performance.now();
+    const tick = t => { const k = Math.min(1, (t - t0) / 900); e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  nums.forEach(n => io2.observe(n));
+  // fade-up on scroll
+  if (still) return;
+  const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details, .gal-card');
+  els.forEach(el => el.classList.add('rv'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>
