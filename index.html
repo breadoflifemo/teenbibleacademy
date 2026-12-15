@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -83,7 +83,7 @@
   <div><b data-count="50">50</b><span>spots, first come</span></div>
 </section>
 
-<section class="section" id="program">
+<section class="section panel panel-sand" id="program">
   <div class="wrap">
     <div class="head-row">
       <div><p class="eyebrow">The program</p><h2>Four pillars. One summer.</h2></div>
@@ -107,11 +107,7 @@
         <div><div class="num">04</div><div><h3>Practical Life Skills</h3><p>Hands-on workshops with experienced instructors teach skills teens will use for the rest of their lives, from cooking and crafts to woodworking, car care and outdoor survival.</p></div></div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="wrap" style="padding-bottom:96px">
-  <div class="two">
+    <div style="margin-top:16px"><div class="two">
     <div class="card">
       <p class="eyebrow">Workshops for girls</p>
       <ul class="chips"><li>Cooking</li><li>Hair design</li><li>Crafts</li><li>Event decor</li></ul>
@@ -122,8 +118,11 @@
       <ul class="chips"><li>Woodshop</li><li>Survival skills</li><li>Mechanics</li><li>Fishing</li></ul>
       <p>Power tools, a real car, a fire in the woods, and a line in the water, with teamwork in every task.</p>
     </div>
+  </div></div>
   </div>
 </section>
+
+
 
 
 <section class="section trips" id="trips">
@@ -155,7 +154,7 @@
   </div>
 </section>
 
-<section class="gallery" id="life" aria-label="Photos from past summers">
+<section class="gallery panel panel-blue" id="life" aria-label="Photos from past summers">
   <div class="wrap gal-head">
     <div><p class="eyebrow">Life at TBA</p><h2>Summer, unfiltered.</h2><p class="lead" style="margin-top:12px">Swipe through a few moments from past summers. Tap any photo to see it big.</p></div>
     <div class="gal-nav"><button type="button" class="round" id="galPrev" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="round" id="galNext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -171,7 +170,7 @@
   <button type="button" class="round lb-next" id="lbNext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
 </dialog>
 
-<section class="section dark" id="day">
+<section class="section dark panel" id="day">
   <div class="wrap">
     <p class="eyebrow">A day at TBA</p>
     <h2>Monday to Friday, it looks like this.</h2>
@@ -321,6 +320,16 @@ const GALLERY = [
     requestAnimationFrame(tick);
   }), { threshold: .6 });
   nums.forEach(n => io2.observe(n));
+  // panels grow into place as they arrive (Apple-style)
+  if (!still) {
+    const panels = [...document.querySelectorAll('.panel')];
+    const grow = () => panels.forEach(pn => {
+      const r = pn.getBoundingClientRect(), vh = innerHeight;
+      const t = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6)));
+      pn.style.transform = 'scale(' + (0.94 + 0.06 * t).toFixed(4) + ')';
+    });
+    addEventListener('scroll', () => requestAnimationFrame(grow), { passive: true }); grow();
+  }
   // fade-up on scroll
   if (still) return;
   const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details, .trip');
