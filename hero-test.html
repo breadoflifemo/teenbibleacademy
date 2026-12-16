@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- PREVIEW: remove the next line at launch -->
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero test · Teen Bible Academy 2027</title>
+<meta name="claude:search" content="Website preview for a three-week summer Bible academy for teenagers. Visitors read about the program's four pillars, workshops, daily schedule, tuition and FAQ, then follow links to register. Cream pages with gold and slate-blue cards, a bold headline and a photo collage, like a modern summer camp or academy landing page.">
+<meta name="description" content="Teen Bible Academy is a three-week summer academy (June 21–July 11, 2027) for teens 13–17 hosted by Bread of Life Church in Springfield, Missouri: chapel, Bible classes, life-skill workshops and friendships that last.">
+<meta property="og:title" content="Teen Bible Academy · Summer 2027">
+<meta property="og:description" content="Three weeks that shape a lifetime. A summer academy for teens 13–17 in Springfield, MO.">
+<meta property="og:image" content="images/share.jpg">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+/* TEST: full-screen video hero (hero-test.html only) */
+.vhero{position:relative;min-height:calc(100svh - 73px);display:flex;align-items:flex-end;overflow:hidden;background:#2E2E30;color:#fff;isolation:isolate}
+.vhero-media,.vhero-shade{position:absolute;inset:0;z-index:-1}
+.vhero-media img,.vhero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vhero-video{opacity:0;transition:opacity .8s ease}
+.vhero-video.playing{opacity:1}
+.vhero-stills{display:none}
+.vhero-shade{background:linear-gradient(180deg,rgba(30,30,32,.2) 0%,rgba(30,30,32,.45) 55%,rgba(30,30,32,.82) 100%)}
+.vhero-content{width:100%;padding-top:96px;padding-bottom:clamp(48px,9vh,96px)}
+.vhero-kicker{margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.vhero-title{font-family:var(--display);font-weight:800;font-size:clamp(48px,9.5vw,148px);line-height:.95;letter-spacing:-.03em;color:#fff;max-width:11ch;text-wrap:balance}
+.vhero-title span{color:var(--gold)}
+.vhero .btns{margin-top:36px}
+/* Phones: no video download, slow cross-fade of portrait stills */
+@media (max-width:700px){
+  .vhero-video,.vhero-poster{display:none}
+  .vhero-title{font-size:15vw}
+  .vhero-stills{display:block}
+  .vhero-stills img{opacity:0;animation:vfade 18s infinite}
+  .vhero-stills img:nth-child(2){animation-delay:6s}
+  .vhero-stills img:nth-child(3){animation-delay:12s}
+}
+@keyframes vfade{0%{opacity:0}6%{opacity:1}33%{opacity:1}39%{opacity:0}100%{opacity:0}}
+/* Reduced motion: one still photo, nothing moves */
+@media (prefers-reduced-motion:reduce){
+  .vhero-video,.vhero-stills{display:none}
+  .vhero-poster{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="" onerror="this.outerHTML='<span class=&quot;logo-fallback&quot;></span>'"><span>Teen Bible Academy</span></a>
+    <div class="nav-links">
+      <a href="#program">Program</a>
+      <a href="#life">Photos</a>
+      <a href="#admissions">Admissions</a>
+      <a href="rules.html">Rules</a>
+      <a href="staff.html">Staff</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-dark" href="register.html">Register for 2027</a>
+    <details class="menu">
+      <summary aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-panel">
+        <a href="#program">Program</a><a href="#life">Photos</a><a href="#admissions">Admissions</a><a href="rules.html">Rules</a><a href="staff.html">Staff</a><a href="#faq">FAQ</a><a href="register.html">Register</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<main>
+<section class="vhero" id="top" aria-label="Teen Bible Academy 2027">
+  <div class="vhero-media" aria-hidden="true">
+    <img class="vhero-poster" src="video/hero-test-poster.jpg" alt="">
+    <div class="vhero-stills">
+      <img src="video/hero-still-1.jpg" alt="" loading="lazy">
+      <img src="video/hero-still-2.jpg" alt="" loading="lazy">
+      <img src="video/hero-still-3.jpg" alt="" loading="lazy">
+    </div>
+    <video class="vhero-video" muted loop playsinline preload="none" poster="video/hero-test-poster.jpg" data-src="video/hero-test.mp4"></video>
+  </div>
+  <div class="vhero-shade" aria-hidden="true"></div>
+  <div class="wrap vhero-content">
+    <p class="vhero-kicker">June 21 – July 11 · Ages 13–17 · Springfield, MO</p>
+    <h1 class="vhero-title">Teen Bible Academy <span>2027</span></h1>
+    <div class="btns">
+      <a class="btn btn-gold" href="register.html">Register now</a>
+      <a class="btn btn-line-light" href="#program">See the program</a>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-label="Activities">
+  <div class="band-track"><ul><li>Chapel</li><li>Choir</li><li>Woodshop</li><li>Cooking</li><li>Survival skills</li><li>Hair design</li><li>Mechanics</li><li>Outreach</li><li>Sports</li><li>Fishing</li><li>Field trip</li></ul><ul aria-hidden="true"><li>Chapel</li><li>Choir</li><li>Woodshop</li><li>Cooking</li><li>Survival skills</li><li>Hair design</li><li>Mechanics</li><li>Outreach</li><li>Sports</li><li>Fishing</li><li>Field trip</li></ul></div>
+</div>
+
+<section class="statement" aria-label="What TBA is about">
+  <p class="words wrap">Real friends. Real faith. Real skills. Three weeks you'll talk about all year, and a foundation you'll stand on for life.</p>
+</section>
+
+<section class="stats wrap" aria-label="TBA at a glance">
+  <div><b data-count="3">3</b><span>weeks of summer</span></div>
+  <div><b data-count="8">8</b><span>instructors</span></div>
+  <div><b data-count="2">2</b><span>trips included</span></div>
+  <div><b data-count="50">50</b><span>spots, first come</span></div>
+</section>
+
+<section class="section panel panel-sand" id="program">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">The program</p><h2>Four pillars. One summer.</h2></div>
+      <p>Our vision is to equip the next generation with biblical principles that help them grow in faith, build Christian character, and form a Christian worldview.</p>
+    </div>
+    <div class="bento">
+      <article class="card wide">
+        <div><div class="num">01</div><div><h3>Personal Faith</h3><p>Through morning chapel, small-group devotions and quiet reflection, teens move past an inherited faith into a first-hand relationship with Jesus, learning to hear His voice and build a foundation that lasts.</p></div></div>
+        <div class="photo" data-label="Devotions photo"><img src="images/pillar-faith.jpg" alt="A student praying during worship" onerror="this.remove()"></div>
+      </article>
+      <article class="card slate narrow">
+        <div class="num">02</div>
+        <div><h3>Character Development</h3><p>Team challenges, serving and mentoring help teens take what they learn in class into their choices, friendships and habits, growing in integrity, humility and a heart to serve.</p></div>
+      </article>
+      <article class="card gold narrow">
+        <div class="num">03</div>
+        <div><h3>Christian Worldview</h3><p>We take on the hard questions about identity, truth and purpose, with Scripture as the compass, so teens can stand firm and explain what they believe with clarity and compassion.</p></div>
+      </article>
+      <article class="card wide">
+        <div class="photo" data-label="Workshop photo"><img src="images/pillar-skills.jpg" alt="Students in a hands-on workshop" onerror="this.remove()"></div>
+        <div><div class="num">04</div><div><h3>Practical Life Skills</h3><p>Hands-on workshops with experienced instructors teach skills teens will use for the rest of their lives, from cooking and crafts to woodworking, car care and outdoor survival.</p></div></div>
+      </article>
+    </div>
+    <div style="margin-top:16px"><div class="two">
+    <div class="card">
+      <p class="eyebrow">Workshops for girls</p>
+      <ul class="chips"><li>Cooking</li><li>Hair design</li><li>Crafts</li><li>Event decor</li></ul>
+      <p>From baking from scratch and braiding to making candles and cards, then staging a real event for their counselors.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Workshops for guys</p>
+      <ul class="chips"><li>Woodshop</li><li>Survival skills</li><li>Mechanics</li><li>Fishing</li></ul>
+      <p>Power tools, a real car, a fire in the woods, and a line in the water, with teamwork in every task.</p>
+    </div>
+  </div></div>
+  </div>
+</section>
+
+
+
+
+<section class="section trips" id="trips">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Trips</p><h2>Two trips you won't forget.</h2></div>
+      <p>Part of the summer happens on the road: one trip close to home, one across the country. Both are included in tuition.</p>
+    </div>
+    <div class="trip-grid">
+      <article class="trip">
+        <div class="photo" data-label="Trip photo: Sight &amp; Sound, Branson"><img src="images/trip-daniel.jpg" alt="DANIEL, live on stage at Sight &amp; Sound Theatres" onerror="this.remove()"></div>
+        <div class="trip-body">
+          <span class="tag">Local trip · Branson, MO</span>
+          <h3>DANIEL at Sight &amp; Sound Theatres</h3>
+          <p>A brand-new stage musical about Daniel, the young man who stayed faithful to God in Babylon, through the fiery furnace and the lions' den. A huge stage and a story every teen at TBA will recognize.</p>
+          <p class="trip-when">Included in tuition.</p>
+        </div>
+      </article>
+      <article class="trip dark-trip">
+        <div class="photo" data-label="Trip photo: CHOSEN conference"><img src="images/trip-chosen.jpg" alt="Teens in worship at a conference, with CHOSEN on the stage screen" onerror="this.remove()"></div>
+        <div class="trip-body">
+          <span class="tag">National trip · Jacksonville, FL</span>
+          <h3>CHOSEN National Teens Conference</h3>
+          <p>Teens from churches across the country come together for worship nights and teaching. We go as one TBA group, so you'll make the trip to Florida with the friends you've made all summer.</p>
+          <p class="trip-when">Included in tuition, with travel and lodging.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gallery panel panel-blue" id="life" aria-label="Photos from past summers">
+  <div class="wrap gal-head">
+    <div><p class="eyebrow">Life at TBA</p><h2>Summer, unfiltered.</h2><p class="lead" style="margin-top:12px">Swipe through a few moments from past summers. Tap any photo to see it big.</p></div>
+    <div class="gal-nav"><button type="button" class="round" id="galPrev" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="round" id="galNext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+  </div>
+  <ul class="gal-track" id="galTrack"></ul>
+  <div class="gal-dots" id="galDots" aria-hidden="true"></div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button type="button" class="round lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button type="button" class="round lb-prev" id="lbPrev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="round lb-next" id="lbNext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</dialog>
+
+<section class="section dark panel" id="day">
+  <div class="wrap">
+    <p class="eyebrow">Daily schedule</p>
+    <h2>What Monday to Friday looks like at TBA</h2>
+    <ol class="steps">
+      <li><strong>Breakfast</strong><span>Start the morning together before chapel. Breakfast is provided.</span></li>
+      <li><strong>Chapel</strong><span>Worship, prayer and testimonies to start every day.</span></li>
+      <li><strong>Three sessions</strong><span>Lectures on topics teens face today, taught in English.</span></li>
+      <li><strong>Choir</strong><span>Daily rehearsal for graduation.</span></li>
+      <li><strong>Lunch &amp; free time</strong><span>An hour to eat and hang out. Lunch and snacks are provided.</span></li>
+      <li><strong>Workshops &amp; sports</strong><span>Life skills, team building, etiquette and community outreach, plus time outdoors for sports.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="admissions">
+  <div class="wrap">
+    <p class="eyebrow">Admissions</p>
+    <h2>Three full weeks, one price.<br>Everything included.</h2>
+    <p class="lead" style="margin:0 0 24px">Tuition covers all 3 weeks, June 21 to July 11.</p>
+    <div class="prices">
+      <div class="card outline"><strong>Bread of Life members</strong><div class="price">$650<span class="per">/ 3 weeks</span></div><div class="per-week">only $217 a week</div><div class="price-note">per student · the church hosts and supports TBA</div></div>
+      <div class="card"><strong>Non-members</strong><div class="price">$750<span class="per">/ 3 weeks</span></div><div class="per-week">only $250 a week</div><div class="price-note">per student</div></div>
+      <div class="card"><strong>Out-of-state students</strong><div class="price">$950<span class="per">/ 3 weeks</span></div><div class="per-week">only $317 a week</div><div class="price-note">per student</div></div>
+    </div>
+    <div class="row">
+      <div class="card sand">
+        <strong>Tuition cost covers</strong>
+        <ul class="covers">
+          <li>Curriculum</li>
+          <li>T-shirt, notebook, personal water bottle and backpack</li>
+          <li>Breakfast, lunch and snacks every day</li>
+          <li>Workshops</li>
+          <li>DANIEL at Sight &amp; Sound in Branson</li>
+          <li>CHOSEN conference in Jacksonville, with travel and lodging</li>
+        </ul>
+        <p class="covers-note">The price includes a $50 non-refundable application fee.</p>
+      </div>
+      <div class="card gold" id="register">
+        <strong>How to register</strong>
+        <ol class="howto">
+          <li><span>Read the <a href="rules.html">rules and dress code</a>.</span></li>
+          <li><span>Fill out one application for your family, adding each student.</span></li>
+          <li><span>Pay online in full, or in monthly payments: 3 payments if you register by the last day of March, 2 payments by the last day of April. Everything must be paid by the last day of May.</span></li>
+        </ol>
+        <div class="btns" style="margin-top:22px"><a class="btn btn-dark" href="register.html">Start registration</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq" style="padding-bottom:96px">
+  <div><p class="eyebrow">Questions parents ask</p><h2>Good to know.</h2></div>
+  <div class="faq-list">
+    <details><summary>Who can attend?</summary><p>Teens 13 to 17. Students must be at least 13 on June 21, 2027, the first day of the program; we can't accept younger students.</p></details>
+    <details><summary>Is housing provided?</summary><p>No. TBA is a day program. Students from another city or state stay with family or friends, who bring them each morning and pick them up after the afternoon workshops.</p></details>
+    <details><summary>What language are classes taught in?</summary><p>All lectures are in English.</p></details>
+    <details><summary>What if we need to cancel?</summary><p>If you cancel before the program starts, you get everything back except the $50 application fee. Once the program has started, tuition is not refunded. Full details are in <a href="rules.html">the rules</a>.</p></details>
+    <details><summary>Is there a dress code?</summary><p>Yes, for class, church and outdoor days. Please read the <a href="rules.html#dress-code">dress code</a> before registering.</p></details>
+    <details><summary>Do students receive a certificate?</summary><p>Yes, when they finish with at least a C average (70%), turn in every assignment, follow the rules, and tuition is paid in full.</p></details>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:72px">
+  <div class="cta">
+    <div>
+      <h2 style="margin:0">Only 50 spots.<br>Save yours.</h2>
+      <p>Questions? Call or email our director,<br class="br-wide"> Natalia Muzichuk: <a href="tel:+19042940020" class="nowrap">(904) 294-0020</a><br><a href="mailto:natalia@teenbibleacademy.org">natalia@teenbibleacademy.org</a></p>
+    </div>
+    <div class="btns" style="margin-top:0">
+      <a class="btn btn-gold" href="register.html">Register now</a>
+      <a class="btn btn-line-light" href="staff.html">Meet the staff</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Teen Bible Academy · a ministry of Bread of Life Church · 1747 E Republic Rd, Springfield, MO</span>
+    <span>© 2027 Teen Bible Academy</span>
+  </div>
+</footer>
+
+<script>
+/* GALLERY: each photo is images/gallery/NN.jpg. To add or change one, upload a JPG with that name
+   (about 1600 px on the long side). Slots without a photo show a placeholder until it's added. */
+const GALLERY = [
+  ['03','The whole crew'],['01','Coaster day'],['04','Worship nights'],['02','Bumper car chaos'],
+  ['06','The guys'],['07','Cooking workshop'],['05','Choir, ready for graduation'],['08','Woodshop'],
+  ['09','Leading worship'],['10','Game time'],['13','Solo moment'],['11','Lunch break'],
+  ['15','Graduation day'],['12','Field trip'],['16','Hands up'],['14','Fishing day']
+];
+(() => {
+  const track = document.getElementById('galTrack'), dots = document.getElementById('galDots');
+  GALLERY.forEach(([n, cap], i) => {
+    const li = document.createElement('li'); li.className = 'gal-card' + (i % 3 === 1 ? ' tall' : '');
+    li.innerHTML = '<button type="button" class="gal-btn" aria-label="Open photo: ' + cap + '">' +
+      '<span class="gal-ph"><span>Photo ' + n + '</span><small>' + cap + '</small></span>' +
+      '<img loading="lazy" src="images/gallery/' + n + '.jpg" alt="' + cap + '" onerror="this.remove()">' +
+      '</button><span class="gal-cap">' + cap + '</span>';
+    li.querySelector('button').onclick = () => openLb(i);
+    track.appendChild(li);
+    const d = document.createElement('i'); dots.appendChild(d);
+  });
+  const step = () => track.querySelector('.gal-card').getBoundingClientRect().width + 16;
+  document.getElementById('galPrev').onclick = () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' });
+  document.getElementById('galNext').onclick = () => track.scrollBy({ left: step() * 2, behavior: 'smooth' });
+  const mark = () => {
+    const i = Math.round(track.scrollLeft / step());
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === Math.min(i, GALLERY.length - 1)));
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
+
+  // lightbox (shows only slots that have a photo)
+  const lb = document.getElementById('lightbox'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  let cur = 0;
+  const has = i => !!track.children[i].querySelector('img');
+  function show(i) {
+    const n = GALLERY.length; let k = i, tries = 0;
+    while (!has((k + n) % n) && tries++ < n) k += (i >= cur ? 1 : -1);
+    cur = (k + n) % n; img.src = 'images/gallery/' + GALLERY[cur][0] + '.jpg'; img.alt = GALLERY[cur][1]; cap.textContent = GALLERY[cur][1];
+  }
+  function openLb(i) { if (!has(i)) return; cur = i; show(i); lb.showModal(); }
+  document.getElementById('lbClose').onclick = () => lb.close();
+  document.getElementById('lbPrev').onclick = () => show(cur - 1);
+  document.getElementById('lbNext').onclick = () => show(cur + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  let sx = null;
+  lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+})();
+
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // words light up as you scroll
+  const p = document.querySelector('.words');
+  if (p) {
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => '<span>' + w + '</span>').join(' ');
+    const ws = [...p.children];
+    const paint = () => {
+      const r = p.getBoundingClientRect(), vh = innerHeight;
+      const t = still ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const lit = Math.round(t * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('lit', i < lit));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true }); paint();
+  }
+  // count-up numbers
+  const nums = document.querySelectorAll('[data-count]');
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io2.unobserve(e.target);
+    const end = +e.target.dataset.count; if (still) return;
+    const t0 = performance.now();
+    const tick = t => { const k = Math.min(1, (t - t0) / 900); e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  nums.forEach(n => io2.observe(n));
+  // panels grow into place as they arrive (Apple-style)
+  if (!still) {
+    const panels = [...document.querySelectorAll('.panel')];
+    const grow = () => panels.forEach(pn => {
+      const r = pn.getBoundingClientRect(), vh = innerHeight;
+      const t = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6)));
+      pn.style.transform = 'scale(' + (0.94 + 0.06 * t).toFixed(4) + ')';
+    });
+    addEventListener('scroll', () => requestAnimationFrame(grow), { passive: true }); grow();
+  }
+  // fade-up on scroll
+  if (still) return;
+  const els = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lead, .card, .stats > div, .steps li, .faq details, .trip');
+  els.forEach(el => el.classList.add('rv'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+<script>
+// TEST hero: load and play the video only on larger screens without reduced motion
+(function(){
+  var v = document.querySelector('.vhero-video'); if (!v) return;
+  var big = matchMedia('(min-width: 701px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function go(){
+    if (!big.matches || calm.matches) { v.pause(); return; }
+    if (!v.src) { v.src = v.dataset.src; }
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  }
+  v.addEventListener('playing', function(){ v.classList.add('playing'); });
+  big.addEventListener && big.addEventListener('change', go);
+  calm.addEventListener && calm.addEventListener('change', go);
+  go();
+})();
+</script>
+</body>
+</html>
