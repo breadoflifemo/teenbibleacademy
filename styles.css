@@ -285,3 +285,7 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 #trips{padding-bottom:72px}
 .dark.panel{background:#4A4A4C}
 @media (max-width:600px){.section{padding:64px 0}.gallery.panel{padding:64px 0 48px}}
+
+/* Line breaks only on wider screens */
+.nowrap{white-space:nowrap}
+@media (max-width:640px){.br-wide{display:none}}
