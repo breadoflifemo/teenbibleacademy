@@ -299,31 +299,29 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 @media (max-width:640px){.covers{columns:1}}
 .row .card>strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em}
 
-/* Full-screen video hero */
+/* Full-screen hero: photo slideshow (video-ready) */
 .vhero{position:relative;min-height:calc(100svh - 73px);display:flex;align-items:flex-end;overflow:hidden;background:#2E2E30;color:#fff;isolation:isolate}
 .vhero-media,.vhero-shade{position:absolute;inset:0;z-index:-1}
 .vhero-media img,.vhero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vhero-video{opacity:0;transition:opacity .8s ease}
-.vhero-video.playing{opacity:1}
-.vhero-stills{display:none}
-.vhero-shade{background:linear-gradient(180deg,rgba(30,30,32,.2) 0%,rgba(30,30,32,.45) 55%,rgba(30,30,32,.82) 100%)}
+.vhero-shade{background:linear-gradient(180deg,rgba(30,30,32,.3) 0%,rgba(30,30,32,.58) 55%,rgba(30,30,32,.88) 100%)}
 .vhero-content{width:100%;padding-top:96px;padding-bottom:clamp(48px,9vh,96px)}
-.vhero-kicker{margin:24px 0 0;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .vhero-title{font-family:var(--display);font-weight:800;font-size:clamp(48px,9.5vw,148px);line-height:.95;letter-spacing:-.03em;color:#fff;max-width:11ch;text-wrap:balance}
 .vhero-title span{color:var(--gold)}
+.vhero-kicker{margin:24px 0 0;font-size:14px;font-weight:600;line-height:1.7;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .vhero .btns{margin-top:32px}
-/* Phones: no video download, slow cross-fade of portrait stills */
-@media (max-width:700px){
-  .vhero-video,.vhero-poster{display:none}
-  .vhero-title{font-size:15vw}
-  .vhero-stills{display:block}
-  .vhero-stills img{opacity:0;animation:vfade 18s infinite}
-  .vhero-stills img:nth-child(2){animation-delay:6s}
-  .vhero-stills img:nth-child(3){animation-delay:12s}
-}
-@keyframes vfade{0%{opacity:0}6%{opacity:1}33%{opacity:1}39%{opacity:0}100%{opacity:0}}
-/* Reduced motion: one still photo, nothing moves */
-@media (prefers-reduced-motion:reduce){
-  .vhero-video,.vhero-stills{display:none}
-  .vhero-poster{display:block}
-}
+.vhero-kicker br.m{display:none}
+@media (max-width:700px){.vhero-kicker br.m{display:inline}.vhero-kicker .sep{display:none}}
+/* slides: 4 photos, 7s each, slow cross-fade with a gentle zoom */
+.vhero-slides img{opacity:0;animation:vslide 28s infinite;animation-delay:-1.4s}
+.vhero-slides img:nth-child(2){animation-delay:5.6s}
+.vhero-slides img:nth-child(3){animation-delay:12.6s}
+.vhero-slides img:nth-child(4){animation-delay:19.6s}
+@keyframes vslide{0%{opacity:0;transform:scale(1)}5%{opacity:1}25%{opacity:1}32%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+.vhero-slides.tall{display:none}
+@media (max-width:700px){.vhero-slides.wide{display:none}.vhero-slides.tall{display:block}.vhero-title{font-size:15vw}}
+/* if a video is added: it fades in over the photos once playing */
+.vhero-video{opacity:0;transition:opacity .8s ease}
+.vhero-video.playing{opacity:1}
+@media (max-width:700px){.vhero-video{display:none}}
+/* reduced motion: first photo only, nothing moves */
+@media (prefers-reduced-motion:reduce){.vhero-slides img{animation:none}.vhero-slides img:first-child{opacity:1}.vhero-video{display:none}}

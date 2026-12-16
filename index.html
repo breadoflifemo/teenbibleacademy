@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -44,18 +44,25 @@
 <main>
 <section class="vhero" id="top" aria-label="Teen Bible Academy 2027">
   <div class="vhero-media" aria-hidden="true">
-    <img class="vhero-poster" src="video/hero-test-poster.jpg" alt="">
-    <div class="vhero-stills">
-      <img src="video/hero-still-1.jpg" alt="" loading="lazy">
-      <img src="video/hero-still-2.jpg" alt="" loading="lazy">
-      <img src="video/hero-still-3.jpg" alt="" loading="lazy">
+    <!-- Photo slideshow. To switch back to video later, add inside this div:
+         <video class="vhero-video" muted loop playsinline preload="none" poster="video/POSTER.jpg" data-src="video/CLIP.mp4"></video> -->
+    <div class="vhero-slides wide">
+      <img src="images/hero-worship.jpg" alt="">
+      <img src="images/gallery/05.jpg" alt="" loading="lazy">
+      <img src="images/pillar-faith.jpg" alt="" loading="lazy">
+      <img src="images/gallery/03.jpg" alt="" loading="lazy">
     </div>
-    <video class="vhero-video" muted loop playsinline preload="none" poster="video/hero-test-poster.jpg" data-src="video/hero-test.mp4"></video>
+    <div class="vhero-slides tall">
+      <img src="images/hero-group.jpg" alt="" loading="lazy">
+      <img src="images/gallery/15.jpg" alt="" loading="lazy">
+      <img src="images/gallery/09.jpg" alt="" loading="lazy">
+      <img src="images/gallery/16.jpg" alt="" loading="lazy">
+    </div>
   </div>
   <div class="vhero-shade" aria-hidden="true"></div>
   <div class="wrap vhero-content">
     <h1 class="vhero-title">Teen Bible Academy <span>2027</span></h1>
-    <p class="vhero-kicker">June 21 – July 11 · Ages 13–17 · Springfield, MO</p>
+    <p class="vhero-kicker">June 21 – July 11<span class="sep"> · </span><br class="m">Ages 13–17<br>Springfield, MO</p>
     <div class="btns">
       <a class="btn btn-gold" href="register.html">Register now</a>
       <a class="btn btn-line-light" href="#program">See the program</a>
