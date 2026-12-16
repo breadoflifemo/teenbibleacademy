@@ -82,6 +82,7 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 .band ul{list-style:none;margin:0;padding:0;display:flex;font-family:var(--display);font-weight:700;font-size:21px;white-space:nowrap}
 .band li::after{content:"✦";color:var(--gold);margin:0 28px}
 @keyframes tick{to{transform:translateX(-50%)}}
+.band-words{background:#3E5679}
 .band-words .band-track{animation-duration:80s}
 .band-light{background:var(--sand);color:var(--ink);margin-top:16px}
 .band-light .band-track{animation-direction:reverse}
