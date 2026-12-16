@@ -22,7 +22,7 @@ TBA has its own look, separate from the Bread of Life Church (BOL) brand. Colors
 | Sand Panel | `#EEE6D3` | Tinted section panel (Program). |
 | Blue Mist | `#E4EAF3` | Tinted section panel (Photos). |
 | Line | `#DCD3BE` | Dividers, input borders. |
-| Charcoal Band | `#4A4A4C` | Dark sections (ticker band, "A day at TBA"). Cream or white text, gold eyebrows. |
+| Charcoal Band | `#4A4A4C` | Dark sections (ticker band, daily schedule). Cream or white text, gold eyebrows. |
 
 Rules
 - Cream page, white cards. Gold is for small, important things; slate blue is the cool counterweight.

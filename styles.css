@@ -107,10 +107,13 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 
 /* Day timeline */
 .dark{background:#4A4A4C;color:var(--cream)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 16px;margin-top:48px;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 16px;margin-top:48px;padding:0;list-style:none}
 .steps li{border-top:3px solid var(--gold);padding-top:18px}
 .steps strong{display:block;font-family:var(--display);font-size:22px}
 .steps span{display:block;margin-top:8px;font-size:15px;color:#C9CBD3}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:400px){.steps{grid-template-columns:1fr}}
 
 /* Pricing */
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:44px}
