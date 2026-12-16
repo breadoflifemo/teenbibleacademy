@@ -87,6 +87,9 @@ h3{font-weight:700;font-size:26px;letter-spacing:-.01em}
 .band-light{background:#fff;color:var(--ink);margin-top:16px}
 .band-light .band-track{animation-direction:reverse}
 .band-light li::after{color:var(--slate)}
+#program{overflow:hidden}
+.band-in{background:#E4DAC3;margin:48px 0 -40px}
+@media (max-width:600px){.band-in{margin:40px 0 -24px}}
 @media (prefers-reduced-motion:reduce){.band-track{animation:none}}
 
 /* Section heading row */
