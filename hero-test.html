@@ -381,7 +381,7 @@ const GALLERY = [
     if (!v.src) { v.src = v.dataset.src; }
     var p = v.play(); if (p && p.catch) p.catch(function(){});
   }
-  v.addEventListener('playing', function(){ v.classList.add('playing'); });
+  v.addEventListener('timeupdate', function(){ if (v.currentTime > 0.6) v.classList.add('playing'); });
   big.addEventListener && big.addEventListener('change', go);
   calm.addEventListener && calm.addEventListener('change', go);
   go();

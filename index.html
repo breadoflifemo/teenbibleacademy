@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -42,28 +42,23 @@
 </header>
 
 <main>
-<section class="wrap hero" id="top">
-  <div class="hero-text">
-    <p class="pill"><i></i>Summer 2027 · Springfield, MO</p>
-    <h1>Three weeks that <span class="hl">shape</span> a lifetime.</h1>
-    <p class="lead" style="margin-top:24px">A summer academy for teens 13–17: chapel every morning, real Bible teaching, hands-on life skills, and friendships that last long after graduation day.</p>
+<section class="vhero" id="top" aria-label="Teen Bible Academy 2027">
+  <div class="vhero-media" aria-hidden="true">
+    <img class="vhero-poster" src="video/hero-test-poster.jpg" alt="">
+    <div class="vhero-stills">
+      <img src="video/hero-still-1.jpg" alt="" loading="lazy">
+      <img src="video/hero-still-2.jpg" alt="" loading="lazy">
+      <img src="video/hero-still-3.jpg" alt="" loading="lazy">
+    </div>
+    <video class="vhero-video" muted loop playsinline preload="none" poster="video/hero-test-poster.jpg" data-src="video/hero-test.mp4"></video>
+  </div>
+  <div class="vhero-shade" aria-hidden="true"></div>
+  <div class="wrap vhero-content">
+    <h1 class="vhero-title">Teen Bible Academy <span>2027</span></h1>
+    <p class="vhero-kicker">June 21 – July 11 · Ages 13–17 · Springfield, MO</p>
     <div class="btns">
       <a class="btn btn-gold" href="register.html">Register now</a>
-      <a class="btn btn-line" href="#program">See the program</a>
-    </div>
-    <dl class="facts">
-      <div><dt>Ages</dt><dd>13–17</dd></div>
-      <div><dt>Dates</dt><dd>June 21–July 11</dd></div>
-      <div><dt>Length</dt><dd>3 weeks</dd></div>
-      <div><dt>Hosted by</dt><dd>Bread of Life Church</dd></div>
-    </dl>
-  </div>
-  <div class="collage">
-    <div class="photo tall" data-label="Group photo"><img src="images/hero-group.jpg" alt="Students leading worship on stage at Teen Bible Academy" onerror="this.remove()"></div>
-    <div class="photo sq" data-label="Group photo"><img src="images/hero-worship.jpg" alt="A group of TBA guys laughing together on stage" onerror="this.remove()"></div>
-    <div class="grad-card">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FDB813" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg>
-      <strong>Graduation: Sunday, July 11, 12:00 PM at Bread of Life Church. Families welcome.</strong>
+      <a class="btn btn-line-light" href="#program">See the program</a>
     </div>
   </div>
 </section>
@@ -345,6 +340,22 @@ const GALLERY = [
   els.forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
+})();
+</script>
+<script>
+// Video hero: load and play the video only on larger screens without reduced motion
+(function(){
+  var v = document.querySelector('.vhero-video'); if (!v) return;
+  var big = matchMedia('(min-width: 701px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function go(){
+    if (!big.matches || calm.matches) { v.pause(); return; }
+    if (!v.src) { v.src = v.dataset.src; }
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  }
+  v.addEventListener('timeupdate', function(){ if (v.currentTime > 0.6) v.classList.add('playing'); });
+  big.addEventListener && big.addEventListener('change', go);
+  calm.addEventListener && calm.addEventListener('change', go);
+  go();
 })();
 </script>
 </body>
