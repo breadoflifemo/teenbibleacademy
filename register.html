@@ -107,6 +107,7 @@
   <div class="card app-card">
     <h3>Agreement</h3>
     <label class="check"><input type="checkbox" name="agree" required> <span>I certify that all information on this application is true and complete. I have read and agree to the <a href="rules.html" target="_blank" rel="noopener">Teen Bible Academy rules</a>, including the refund policy. <i>*</i></span></label>
+    <label class="check"><input type="checkbox" name="allergyAgree" required> <span>I understand that TBA does not provide allergy-specific food, and that sending safe food for my student, including on trips, is my responsibility. <i>*</i></span></label>
     <label class="f">Parent's full name as signature <i>*</i><input name="signature" autocomplete="name" required></label>
     <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p id="err" class="app-err" role="alert" hidden></p>
@@ -128,6 +129,7 @@
       <label class="f">Youth or adult sizes? <i>*</i><select data-k="fit" required><option value="">Choose</option><option>Youth</option><option>Adult</option></select></label>
     </div>
     <p class="age-warn" hidden></p>
+    <p class="app-note allergy-note"><strong>Food allergies:</strong> TBA serves breakfast, lunch and snacks, but we are not an allergen-free program and can't make separate meals for allergies or special diets. If your student has a food allergy, list it below and plan to send safe food from home each day, trips included. Students who carry an EpiPen must bring their own. Full details are in the parent packet.</p>
     <label class="f">Allergies or medical conditions (write "none" if none) <i>*</i><textarea data-k="medical" rows="2" maxlength="300" required></textarea></label>
     <p class="sub">A little about you (the student answers these)</p>
     <label class="f">Hobbies or interests<textarea data-k="hobbies" rows="2" maxlength="300"></textarea></label>
@@ -181,6 +183,7 @@
 .app-card h3{font-size:22px;margin-bottom:16px}
 .app-card h4{font-family:var(--display);font-size:17px;margin:24px 0 8px}
 .app-note{margin:0 0 20px;padding:14px 18px;background:var(--cream);border-radius:16px;font-size:16px}
+.allergy-note{margin:20px 0 0;font-size:15px;line-height:1.5}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .span2{grid-column:1/-1}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}.app-card{padding:22px 18px}}
@@ -275,7 +278,7 @@
       emergency: { name: v('e_name'), phone: v('e_phone') },
       students: [...list.children].map(c => {
         const o = {}; c.querySelectorAll('[data-k]').forEach(el => o[el.dataset.k] = el.value.trim()); return o; }),
-      agree: form.elements.agree.checked, signature: v('signature'), website: v('website')
+      agree: form.elements.agree.checked, allergyAgree: form.elements.allergyAgree.checked, signature: v('signature'), website: v('website')
     };
   }
   function save() { try { localStorage.setItem(DRAFT, JSON.stringify(collect())); } catch (e) {} }
