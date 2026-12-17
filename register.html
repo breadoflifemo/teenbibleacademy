@@ -129,6 +129,15 @@
       <label class="f">Youth or adult sizes? <i>*</i><select data-k="fit" required><option value="">Choose</option><option>Youth</option><option>Adult</option></select></label>
     </div>
     <p class="age-warn" hidden></p>
+    <div class="f photo-field">Student photo <i>*</i>
+      <span class="hint">Any clear, recent face photo; a phone selfie is fine. Only TBA staff see it, so they can learn your student's name.</span>
+      <div class="photo-pick">
+        <img class="photo-prev" alt="Photo preview" hidden>
+        <label class="btn btn-line photo-btn"><input type="file" accept="image/*" class="photo-file"><span>Choose photo</span></label>
+      </div>
+      <p class="photo-msg" role="alert" hidden></p>
+      <input type="hidden" data-k="photo" required>
+    </div>
     <p class="app-note allergy-note"><strong>Food allergies:</strong> TBA serves breakfast, lunch and snacks, but we are not an allergen-free program and can't make separate meals for allergies or special diets. If your student has a food allergy, list it below and plan to send safe food from home each day, trips included. Students who carry an EpiPen must bring their own. Full details are in the parent packet.</p>
     <label class="f">Allergies or medical conditions (write "none" if none) <i>*</i><textarea data-k="medical" rows="2" maxlength="300" required></textarea></label>
     <p class="sub">A little about you (the student answers these)</p>
@@ -204,6 +213,14 @@
 .student-head{display:flex;justify-content:space-between;align-items:baseline}
 .linkbtn{background:none;border:0;color:var(--slate);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
 .sub{margin:24px 0 0;font-weight:700;font-family:var(--display);font-size:17px}
+.photo-field .hint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+.photo-pick{display:flex;align-items:center;gap:16px;margin-top:10px}
+.photo-prev{width:88px;height:88px;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:var(--sand)}
+.photo-btn{position:relative;cursor:pointer;min-height:44px;padding:10px 22px;font-size:16px}
+.photo-btn:focus-within{box-shadow:0 0 0 3px rgba(75,102,145,.35)}
+.f .photo-file{position:absolute;inset:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;overflow:hidden}
+.photo-field.bad{border:1.5px solid #B3261E;border-radius:16px;padding:12px 14px}
+.photo-msg{margin:8px 0 0;font-weight:400;font-size:15px;color:#8C1D18}
 .age-warn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#FFF3C4;color:#5A4500;font-size:15px}
 .add{justify-self:start}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -259,7 +276,34 @@
         ? 'This student will be ' + a + ' on June 21, 2027. Students must be at least 13 on the first day, so we can\'t accept this application.'
         : 'This student will be ' + a + ' on June 21, 2027. TBA is for ages 13 to 17. You can still apply; the director will contact you.'; };
     bd.addEventListener('change', check); check();
+    const pf = node.querySelector('.photo-file'), ph = node.querySelector('[data-k="photo"]'),
+      prev = node.querySelector('.photo-prev'), pmsg = node.querySelector('.photo-msg'), plbl = node.querySelector('.photo-btn span');
+    const showPhoto = () => { prev.hidden = !ph.value; if (ph.value) prev.src = ph.value; plbl.textContent = ph.value ? 'Change photo' : 'Choose photo'; };
+    pf.addEventListener('change', async () => {
+      const f = pf.files && pf.files[0]; if (!f) return;
+      pmsg.hidden = true; plbl.textContent = 'Preparing…';
+      try { ph.value = await shrink(f); node.querySelector('.photo-field').classList.remove('bad'); }
+      catch (x) { pmsg.textContent = 'We couldn\'t open that photo. Please choose a JPG or PNG, or take a new one.'; pmsg.hidden = false; }
+      pf.value = ''; showPhoto(); save(); progress();
+    });
+    showPhoto();
     list.appendChild(node); renumber();
+  }
+  // Shrinks a photo to 800px on its long side and returns it as a JPEG data URL, so it uploads fast on phones.
+  function shrink(file, max = 800) {
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); no(new Error('unreadable')); };
+      img.src = url;
+    });
   }
   document.getElementById('addStudent').onclick = () => {
     if (list.children.length >= 6) return;
@@ -281,7 +325,11 @@
       agree: form.elements.agree.checked, allergyAgree: form.elements.allergyAgree.checked, signature: v('signature'), website: v('website')
     };
   }
-  function save() { try { localStorage.setItem(DRAFT, JSON.stringify(collect())); } catch (e) {} }
+  function save() {
+    const d = collect();
+    try { localStorage.setItem(DRAFT, JSON.stringify(d)); }
+    catch (e) { try { d.students.forEach(s => s.photo = ''); localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (x) {} }  // too big to keep photos
+  }
   function restore() {
     let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
     if (!d) { addStudent(); return; }
@@ -341,11 +389,14 @@
     const email = form.elements.p_email;
     if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) missing.push(email);
     if (missing.length) {
-      missing.forEach(el => (el.type === 'radio' || el.type === 'checkbox' ? el.closest('fieldset,label') : el).classList.add('bad'));
+      const marks = missing.map(el => el.type === 'radio' || el.type === 'checkbox' ? el.closest('fieldset,label')
+        : el.type === 'hidden' ? el.closest('.photo-field') : el);
+      marks.forEach(el => el.classList.add('bad'));
       err.textContent = [...form.querySelectorAll('[data-k="birthdate"]')].some(el => el.dataset.young)
         ? 'A student is under 13 on June 21, 2027. Please remove that student to continue.'
+        : missing.some(el => el.type === 'hidden') ? 'Please fill in the highlighted fields, including a photo of each student.'
         : 'Please fill in the highlighted fields.'; err.hidden = false;
-      missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+      marks[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
     try {
