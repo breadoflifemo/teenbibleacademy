@@ -50,7 +50,7 @@
       <img src="images/hero/wide-16.jpg" alt="">
       <img src="images/hero-worship.jpg" alt="" loading="lazy">
       <img src="images/hero/wide-08.jpg" alt="" loading="lazy">
-      <img src="images/gallery/05.jpg" alt="" loading="lazy">
+      <img src="images/gallery/05.jpg?v=2" alt="" loading="lazy">
       <img src="images/hero/wide-11.jpg" alt="" loading="lazy">
       <img src="images/hero/wide-12.jpg" alt="" loading="lazy">
     </div>
@@ -58,7 +58,7 @@
       <img src="images/hero/tall-09.jpg" alt="" loading="lazy">
       <img src="images/hero-group.jpg" alt="" loading="lazy">
       <img src="images/hero/tall-14.jpg" alt="" loading="lazy">
-      <img src="images/gallery/15.jpg" alt="" loading="lazy">
+      <img src="images/gallery/15.jpg?v=2" alt="" loading="lazy">
       <img src="images/hero/tall-13.jpg" alt="" loading="lazy">
       <img src="images/hero/tall-17.jpg" alt="" loading="lazy">
     </div>
@@ -268,10 +268,11 @@
 /* GALLERY: each photo is images/gallery/NN.jpg. To add or change one, upload a JPG with that name
    (about 1600 px on the long side). Slots without a photo show a placeholder until it's added. */
 const GALLERY = [
-  ['03','The whole crew'],['01','Coaster day'],['04','Worship nights'],['02','Bumper car chaos'],
-  ['06','The guys'],['07','Cooking workshop'],['05','Choir, ready for graduation'],['08','Woodshop'],
-  ['09','Leading worship'],['10','Game time'],['13','Solo moment'],['11','Lunch break'],
-  ['15','Graduation day'],['12','Field trip'],['16','Hands up'],['14','Fishing day']
+  ['03','The whole crew'],['01',"It's ready"],['04','Worship nights'],['02','Fervent Prayer'],
+  ['09','Leading worship'],['06','The guys'],['07','Cooking workshop'],['14','Devotion'],
+  ['19','Classroom'],['10','Game time'],['13','Solo moment'],['11','Breakfast together'],
+  ['12','Field trip'],['15','Graduation day'],['16','I will follow Jesus'],['18','The Girls'],
+  ['08','Session time'],['05','Choir, ready for graduation']
 ];
 (() => {
   const track = document.getElementById('galTrack'), dots = document.getElementById('galDots');
@@ -279,7 +280,7 @@ const GALLERY = [
     const li = document.createElement('li'); li.className = 'gal-card' + (i % 3 === 1 ? ' tall' : '');
     li.innerHTML = '<button type="button" class="gal-btn" aria-label="Open photo: ' + cap + '">' +
       '<span class="gal-ph"><span>Photo ' + n + '</span><small>' + cap + '</small></span>' +
-      '<img loading="lazy" src="images/gallery/' + n + '.jpg" alt="' + cap + '" onerror="this.remove()">' +
+      '<img loading="lazy" src="images/gallery/' + n + '.jpg?v=2" alt="' + cap + '" onerror="this.remove()">' +
       '</button><span class="gal-cap">' + cap + '</span>';
     li.querySelector('button').onclick = () => openLb(i);
     track.appendChild(li);
@@ -301,7 +302,7 @@ const GALLERY = [
   function show(i) {
     const n = GALLERY.length; let k = i, tries = 0;
     while (!has((k + n) % n) && tries++ < n) k += (i >= cur ? 1 : -1);
-    cur = (k + n) % n; img.src = 'images/gallery/' + GALLERY[cur][0] + '.jpg'; img.alt = GALLERY[cur][1]; cap.textContent = GALLERY[cur][1];
+    cur = (k + n) % n; img.src = 'images/gallery/' + GALLERY[cur][0] + '.jpg?v=2'; img.alt = GALLERY[cur][1]; cap.textContent = GALLERY[cur][1];
   }
   function openLb(i) { if (!has(i)) return; cur = i; show(i); lb.showModal(); }
   document.getElementById('lbClose').onclick = () => lb.close();
