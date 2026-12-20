@@ -283,7 +283,7 @@ const GALLERY = [
     const li = document.createElement('li'); li.className = 'gal-card' + (i % 3 === 1 ? ' tall' : '');
     li.innerHTML = '<button type="button" class="gal-btn" aria-label="Open photo: ' + cap + '">' +
       '<span class="gal-ph"><span>Photo ' + n + '</span><small>' + cap + '</small></span>' +
-      '<img loading="lazy" src="images/gallery/' + n + '.jpg?v=2" alt="' + cap + '" onerror="this.remove()">' +
+      '<img loading="lazy" src="images/gallery/' + n + '.jpg?v=' + (n === '03' ? 3 : 2) + '" alt="' + cap + '" onerror="this.remove()">' +
       '</button><span class="gal-cap">' + cap + '</span>';
     li.querySelector('button').onclick = () => openLb(i);
     track.appendChild(li);
