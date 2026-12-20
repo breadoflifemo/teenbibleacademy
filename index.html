@@ -54,7 +54,7 @@
       <img src="images/gallery/05.jpg?v=2" alt="" loading="lazy">
       <img src="images/gallery/18.jpg?v=2" alt="" loading="lazy">
       <img src="images/hero/wide-08.jpg" alt="" loading="lazy">
-      <img src="images/gallery/03.jpg?v=2" alt="" loading="lazy">
+      <img src="images/gallery/03.jpg?v=3" alt="" loading="lazy">
     </div>
     <div class="vhero-slides tall">
       <img src="images/hero/tall-09.jpg" alt="" loading="lazy">
@@ -305,7 +305,7 @@ const GALLERY = [
   function show(i) {
     const n = GALLERY.length; let k = i, tries = 0;
     while (!has((k + n) % n) && tries++ < n) k += (i >= cur ? 1 : -1);
-    cur = (k + n) % n; img.src = 'images/gallery/' + GALLERY[cur][0] + '.jpg?v=2'; img.alt = GALLERY[cur][1]; cap.textContent = GALLERY[cur][1];
+    cur = (k + n) % n; img.src = 'images/gallery/' + GALLERY[cur][0] + '.jpg?v=' + (GALLERY[cur][0] === '03' ? 3 : 2); img.alt = GALLERY[cur][1]; cap.textContent = GALLERY[cur][1];
   }
   function openLb(i) { if (!has(i)) return; cur = i; show(i); lb.showModal(); }
   document.getElementById('lbClose').onclick = () => lb.close();
