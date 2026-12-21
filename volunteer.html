@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volunteer · Teen Bible Academy 2027</title>
-<meta name="description" content="Serve at Teen Bible Academy 2027: small group leaders, kitchen, workshops, drivers, trip chaperones and more. Sign up in about 5 minutes.">
+<meta name="description" content="Serve at Teen Bible Academy 2027 (ages 18+): small group leaders, kitchen, workshops, drivers, trip chaperones and more. Sign up in about 5 minutes.">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,12 +114,11 @@
     <fieldset class="q">
       <legend>Your age <i>*</i></legend>
       <div class="choices">
-        <label class="choice"><input type="radio" name="ageGroup" value="16-17" required> 16–17</label>
-        <label class="choice"><input type="radio" name="ageGroup" value="18-24"> 18–24</label>
+        <label class="choice"><input type="radio" name="ageGroup" value="18-24" required> 18–24</label>
         <label class="choice"><input type="radio" name="ageGroup" value="25+"> 25 or older</label>
       </div>
     </fieldset>
-    <p class="age-warn" id="youngNote" hidden>Volunteers 16–17 serve as helpers (kitchen, workshops, media, setup) alongside adult leaders. We'll need a parent's name and phone below.</p>
+    <p class="small" style="margin-top:8px">TBA volunteers must be 18 or older.</p>
     <fieldset class="q">
       <legend>Gender <i>*</i></legend>
       <div class="choices">
@@ -149,11 +148,11 @@
     <fieldset class="q" style="margin-top:0">
       <legend>Choose all that fit <i>*</i></legend>
       <div class="choices" id="roles">
-        <label class="choice adult"><input type="checkbox" name="roles" value="Small group leader"> Small group leader (18+)</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Small group leader"> Small group leader</label>
         <label class="choice"><input type="checkbox" name="roles" value="Kitchen and meals"> Kitchen and meals</label>
         <label class="choice"><input type="checkbox" name="roles" value="Workshops"> Workshops (cooking, woodshop, crafts…)</label>
-        <label class="choice adult"><input type="checkbox" name="roles" value="Driver"> Driver (25+)</label>
-        <label class="choice adult"><input type="checkbox" name="roles" value="Trip chaperone"> Trip chaperone (18+)</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Driver"> Driver (25+)</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Trip chaperone"> Trip chaperone</label>
         <label class="choice"><input type="checkbox" name="roles" value="Media and photos"> Media and photos</label>
         <label class="choice"><input type="checkbox" name="roles" value="Setup, cleanup and errands"> Setup, cleanup and errands</label>
         <label class="choice"><input type="checkbox" name="roles" value="Prayer team"> Prayer team</label>
@@ -168,8 +167,8 @@
         <label class="choice"><input type="checkbox" name="weeks" value="Week 3 (July 5–11)"> Week 3 · July 5–11</label>
       </div>
     </fieldset>
-    <fieldset class="q adult-only">
-      <legend>Trips (adults only)</legend>
+    <fieldset class="q">
+      <legend>Trips</legend>
       <div class="choices">
         <label class="choice"><input type="checkbox" name="trips" value="DANIEL, Branson"> DANIEL at Sight &amp; Sound, Branson</label>
         <label class="choice"><input type="checkbox" name="trips" value="CHOSEN, Jacksonville (overnight)"> CHOSEN conference, Jacksonville, FL (overnight)</label>
@@ -213,19 +212,11 @@
       <label class="f">Phone <i>*</i><input name="refPhone" type="tel" inputmode="tel" required></label>
       <label class="f span2">How do they know you?<input name="refRelation" placeholder="My pastor for 5 years"></label>
     </div>
-    <div id="parentBox" hidden>
-      <h4>Parent or guardian (for volunteers under 18)</h4>
-      <div class="grid2">
-        <label class="f">Parent's name <i>*</i><input name="parentName" data-req></label>
-        <label class="f">Parent's phone <i>*</i><input name="parentPhone" type="tel" inputmode="tel" data-req></label>
-      </div>
-    </div>
   </div>
 
   <div class="card app-card">
     <h3>Keeping teens safe</h3>
-    <p class="app-note">Every TBA volunteer works with minors, so everyone goes through the same steps before serving: a background check, a reference check, and training.</p>
-    <label class="check"><input type="checkbox" name="bgCheck" required> <span>I agree to a criminal background check and a sex offender registry check before I serve. We'll email you a secure link for it. <i>*</i></span></label>
+    <p class="app-note">Every TBA volunteer works with teens, so everyone agrees to the same rules and takes part in training before serving.</p>
     <label class="check"><input type="checkbox" name="safety" required> <span>I will follow TBA's child safety rules, including never being alone with a student, and I will report any concern about a student's safety. <i>*</i></span></label>
     <label class="check"><input type="checkbox" name="training" required> <span>I will attend the volunteer training before the program starts. <i>*</i></span></label>
     <label class="f">Your full name as signature <i>*</i><input name="signature" autocomplete="name" required></label>
@@ -237,7 +228,7 @@
 
 <section id="done" class="card gold" hidden style="margin-top:16px;max-width:860px">
   <h3>Thank you for signing up!</h3>
-  <p>We'll contact you soon, check your reference, and email you a link for the background check. A confirmation is on its way to your inbox.</p>
+  <p>We'll contact you soon about where you'll serve and when the volunteer training is. A confirmation is on its way to your inbox.</p>
   <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a></div>
 </section>
 
@@ -251,15 +242,11 @@
   const radio = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
   const checks = n => [...form.querySelectorAll(`[name="${n}"]:checked`)].map(x => x.value);
 
-  // Age rules: 16–17 = helpers only, with a parent's contact. Drivers 25+.
+  // Everyone is 18+. Drivers must be 25+.
   function sync() {
-    const age = radio('ageGroup'), young = age === '16-17';
-    document.getElementById('youngNote').hidden = !young;
-    document.getElementById('parentBox').hidden = !young;
-    form.querySelectorAll('.adult input, .adult-only input').forEach(i => { i.disabled = young; if (young) i.checked = false; });
+    const age = radio('ageGroup');
     const drv = form.querySelector('[value="Driver"]');
-    drv.disabled = age !== '25+' && age !== ''; if (drv.disabled) drv.checked = false;
-    form.querySelectorAll('.adult, .adult-only').forEach(el => el.style.opacity = young ? .45 : 1);
+    drv.disabled = age === '18-24'; if (drv.disabled) drv.checked = false;
     drv.closest('label').style.opacity = drv.disabled ? .45 : 1;
     document.getElementById('churchField').hidden = radio('member') !== 'No';
   }
@@ -311,8 +298,7 @@
       roles: checks('roles'), weeks: checks('weeks'), trips: checks('trips'), times: radio('times'),
       languages: checks('languages'), certs: checks('certs'), experience: val('experience'), size: val('size'),
       refName: val('refName'), refPhone: val('refPhone'), refRelation: val('refRelation'),
-      parentName: val('parentName'), parentPhone: val('parentPhone'),
-      bgCheck: form.elements.bgCheck.checked, safety: form.elements.safety.checked, training: form.elements.training.checked,
+      safety: form.elements.safety.checked, training: form.elements.training.checked,
       signature: val('signature')
     };
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
