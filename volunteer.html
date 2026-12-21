@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer · Teen Bible Academy 2027</title>
+<meta name="description" content="Serve at Teen Bible Academy 2027: small group leaders, kitchen, workshops, drivers, trip chaperones and more. Sign up in about 5 minutes.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+<!-- EACH YEAR: APPLY_URL near the bottom = the same Apps Script web app as register.html; update the week dates below. -->
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="" onerror="this.outerHTML='<span class=&quot;logo-fallback&quot;></span>'"><span>Teen Bible Academy</span></a>
+    <div class="nav-links">
+      <a href="index.html#program">Program</a>
+      <a href="index.html#life">Photos</a>
+      <a href="index.html#admissions">Admissions</a>
+      <a href="rules.html">Rules</a>
+      <a href="staff.html">Staff</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-panel">
+        <a href="index.html#program">Program</a><a href="index.html#life">Photos</a><a href="index.html#admissions">Admissions</a><a href="rules.html">Rules</a><a href="staff.html">Staff</a><a href="index.html#faq">FAQ</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<style>
+.progress{position:sticky;top:73px;z-index:15;background:rgba(246,242,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -24px 16px;padding:10px 24px 12px}
+.progress.stuck{border-bottom:1px solid #E4DCC8}
+.stepper{list-style:none;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;padding:0;margin:0;max-width:860px}
+.stepper li{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lbl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.lbl b{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--sand);color:var(--ink-deep);font-size:12px;flex:none}
+.lbl em{font-style:normal;font-weight:500;color:var(--muted)}
+.track{display:block;height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.fill{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s ease}
+.stepper li.on .lbl{color:var(--ink-deep)}.stepper li.on .lbl b{background:var(--gold)}
+.stepper li.ok .lbl b{background:var(--slate);color:#fff}.stepper li.ok .fill{width:100%;background:var(--slate)}
+.stepper li#s2.on .fill{width:50%}
+@media (max-width:640px){.progress{top:73px}.lbl{font-size:13px}}
+[hidden]{display:none !important}
+.app{display:grid;gap:16px;max-width:860px}
+.app-card{background:#fff;border:1px solid var(--line);padding:28px}
+.app-card h3{font-size:22px;margin-bottom:16px}
+.app-card h4{font-family:var(--display);font-size:17px;margin:24px 0 8px}
+.app-note{margin:0 0 20px;padding:14px 18px;background:var(--cream);border-radius:16px;font-size:16px}
+.allergy-note{margin:10px 0 0;font-size:15px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.span2{grid-column:1/-1}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.app-card{padding:22px 18px}}
+.f{display:block;font-weight:600;font-size:15px;margin-top:14px}
+.grid2 .f{margin-top:0}
+.f i,.q i,.check i{color:#B3261E;font-style:normal}
+.f input,.f select,.f textarea{display:block;margin-top:6px;font:inherit;font-weight:400;font-size:17px;color:var(--ink-deep);background:#FBFAF6;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.f textarea{resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--slate);box-shadow:0 0 0 3px rgba(75,102,145,.2);background:#fff}
+.bad{border-color:#B3261E !important}
+.q{border:0;padding:0;margin:16px 0 0}
+.q legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;min-height:44px}
+.choice:has(input:checked){border-color:var(--ink);background:#FFF8E1}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.5;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--slate)}
+.student-head{display:flex;justify-content:space-between;align-items:baseline}
+.linkbtn{background:none;border:0;color:var(--slate);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+.sub{margin:24px 0 0;font-weight:700;font-family:var(--display);font-size:17px}
+.photo-field .hint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+.photo-pick{display:flex;align-items:center;gap:16px;margin-top:10px}
+.photo-prev{width:88px;height:88px;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:var(--sand)}
+.photo-btn{position:relative;cursor:pointer;min-height:44px;padding:10px 22px;font-size:16px}
+.photo-btn:focus-within{box-shadow:0 0 0 3px rgba(75,102,145,.35)}
+.f .photo-file{position:absolute;inset:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;overflow:hidden}
+.photo-field.bad{border:1.5px solid #B3261E;border-radius:16px;padding:12px 14px}
+.photo-msg{margin:8px 0 0;font-weight:400;font-size:15px;color:#8C1D18}
+.age-warn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#FFF3C4;color:#5A4500;font-size:15px}
+.add{justify-self:start}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.app-full{margin:0;padding:16px 20px;border-radius:16px;background:#FFF3C4;border:1px solid #E5C65A;color:#4A3B00}
+.app-err{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:#FCE8E6;color:#8C1D18;font-weight:600}
+.small{font-size:14px;color:var(--muted);margin:12px 0 0}
+.reg-frame{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.reg-frame iframe{display:block;width:100%;height:min(1400px,85vh);min-height:640px;border:0}
+.reg-note{background:#EAF0E2;border:1px solid #B9CBA0;color:#2F4A1A;border-radius:16px;padding:14px 18px;margin:0 0 16px;font-weight:600}
+.reg-help{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:16px 0 40px}
+.reg-help p{margin:0;color:var(--gray);font-size:15px}
+.reg-help.pay-top{margin:0 0 16px}
+</style><main class="wrap">
+<section class="banner" style="padding-bottom:32px">
+  <p class="eyebrow">Teen Bible Academy 2027 · June 21 – July 11</p>
+  <h1 style="font-size:clamp(40px,5vw,70px)">Serve at <span class="hl">TBA 2027</span></h1>
+  <p class="lead">Fifty teens, three weeks, and a lot of good work to do. Lead a small group, cook, run a workshop, drive, chaperone a trip, or just help where it's needed. A week or a few days helps too. About 5 minutes.</p>
+</section>
+
+<form id="vol" class="app" novalidate>
+  <div class="card app-card">
+    <h3>About you</h3>
+    <div class="grid2">
+      <label class="f">First name <i>*</i><input name="first" autocomplete="given-name" required></label>
+      <label class="f">Last name <i>*</i><input name="last" autocomplete="family-name" required></label>
+      <label class="f">Email <i>*</i><input name="email" type="email" autocomplete="email" required></label>
+      <label class="f">Cell phone <i>*</i><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    </div>
+    <fieldset class="q">
+      <legend>Your age <i>*</i></legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="ageGroup" value="16-17" required> 16–17</label>
+        <label class="choice"><input type="radio" name="ageGroup" value="18-24"> 18–24</label>
+        <label class="choice"><input type="radio" name="ageGroup" value="25+"> 25 or older</label>
+      </div>
+    </fieldset>
+    <p class="age-warn" id="youngNote" hidden>Volunteers 16–17 serve as helpers (kitchen, workshops, media, setup) alongside adult leaders. We'll need a parent's name and phone below.</p>
+    <fieldset class="q">
+      <legend>Gender <i>*</i></legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="gender" value="Male" required> Male</label>
+        <label class="choice"><input type="radio" name="gender" value="Female"> Female</label>
+      </div>
+    </fieldset>
+    <fieldset class="q">
+      <legend>Are you a member of Bread of Life Church? <i>*</i></legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="member" value="Yes" required> Yes</label>
+        <label class="choice"><input type="radio" name="member" value="No"> No</label>
+      </div>
+    </fieldset>
+    <label class="f" id="churchField" hidden>Your church name, city and state <i>*</i><input name="church" data-req></label>
+    <fieldset class="q">
+      <legend>Email language</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="lang" value="EN" checked> English</label>
+        <label class="choice"><input type="radio" name="lang" value="RU"> Русский</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="card app-card">
+    <h3>How you can help</h3>
+    <fieldset class="q" style="margin-top:0">
+      <legend>Choose all that fit <i>*</i></legend>
+      <div class="choices" id="roles">
+        <label class="choice adult"><input type="checkbox" name="roles" value="Small group leader"> Small group leader (18+)</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Kitchen and meals"> Kitchen and meals</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Workshops"> Workshops (cooking, woodshop, crafts…)</label>
+        <label class="choice adult"><input type="checkbox" name="roles" value="Driver"> Driver (25+)</label>
+        <label class="choice adult"><input type="checkbox" name="roles" value="Trip chaperone"> Trip chaperone (18+)</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Media and photos"> Media and photos</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Setup, cleanup and errands"> Setup, cleanup and errands</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Prayer team"> Prayer team</label>
+        <label class="choice"><input type="checkbox" name="roles" value="Wherever needed"> Wherever needed</label>
+      </div>
+    </fieldset>
+    <fieldset class="q">
+      <legend>Which weeks can you serve?</legend>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="weeks" value="Week 1 (June 21–27)"> Week 1 · June 21–27</label>
+        <label class="choice"><input type="checkbox" name="weeks" value="Week 2 (June 28–July 4)"> Week 2 · June 28–July 4</label>
+        <label class="choice"><input type="checkbox" name="weeks" value="Week 3 (July 5–11)"> Week 3 · July 5–11</label>
+      </div>
+    </fieldset>
+    <fieldset class="q adult-only">
+      <legend>Trips (adults only)</legend>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="trips" value="DANIEL, Branson"> DANIEL at Sight &amp; Sound, Branson</label>
+        <label class="choice"><input type="checkbox" name="trips" value="CHOSEN, Jacksonville (overnight)"> CHOSEN conference, Jacksonville, FL (overnight)</label>
+      </div>
+    </fieldset>
+    <fieldset class="q">
+      <legend>Time of day</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="times" value="Full days"> Full days</label>
+        <label class="choice"><input type="radio" name="times" value="Mornings"> Mornings</label>
+        <label class="choice"><input type="radio" name="times" value="Afternoons"> Afternoons</label>
+        <label class="choice"><input type="radio" name="times" value="Flexible"> Flexible</label>
+      </div>
+    </fieldset>
+    <fieldset class="q">
+      <legend>Languages you speak</legend>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="languages" value="English"> English</label>
+        <label class="choice"><input type="checkbox" name="languages" value="Russian"> Russian</label>
+        <label class="choice"><input type="checkbox" name="languages" value="Ukrainian"> Ukrainian</label>
+      </div>
+    </fieldset>
+    <fieldset class="q">
+      <legend>Current certifications</legend>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="certs" value="CPR / First aid"> CPR / First aid</label>
+        <label class="choice"><input type="checkbox" name="certs" value="Food handler"> Food handler</label>
+        <label class="choice"><input type="checkbox" name="certs" value="Lifeguard"> Lifeguard</label>
+      </div>
+    </fieldset>
+    <label class="f">Your experience with teens or ministry<textarea name="experience" rows="3" maxlength="600" placeholder="Youth group, teaching, coaching, camps, your own kids…"></textarea></label>
+    <label class="f" style="max-width:240px">T-shirt size <i>*</i>
+      <select name="size" required><option value="">Choose</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></label>
+  </div>
+
+  <div class="card app-card">
+    <h3>Reference</h3>
+    <p class="app-note" style="margin-bottom:0">Someone who knows you well and isn't related to you, such as a pastor, small group leader or employer.</p>
+    <div class="grid2" style="margin-top:14px">
+      <label class="f">Name <i>*</i><input name="refName" required></label>
+      <label class="f">Phone <i>*</i><input name="refPhone" type="tel" inputmode="tel" required></label>
+      <label class="f span2">How do they know you?<input name="refRelation" placeholder="My pastor for 5 years"></label>
+    </div>
+    <div id="parentBox" hidden>
+      <h4>Parent or guardian (for volunteers under 18)</h4>
+      <div class="grid2">
+        <label class="f">Parent's name <i>*</i><input name="parentName" data-req></label>
+        <label class="f">Parent's phone <i>*</i><input name="parentPhone" type="tel" inputmode="tel" data-req></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card app-card">
+    <h3>Keeping teens safe</h3>
+    <p class="app-note">Every TBA volunteer works with minors, so everyone goes through the same steps before serving: a background check, a reference check, and training.</p>
+    <label class="check"><input type="checkbox" name="bgCheck" required> <span>I agree to a criminal background check and a sex offender registry check before I serve. We'll email you a secure link for it. <i>*</i></span></label>
+    <label class="check"><input type="checkbox" name="safety" required> <span>I will follow TBA's child safety rules, including never being alone with a student, and I will report any concern about a student's safety. <i>*</i></span></label>
+    <label class="check"><input type="checkbox" name="training" required> <span>I will attend the volunteer training before the program starts. <i>*</i></span></label>
+    <label class="f">Your full name as signature <i>*</i><input name="signature" autocomplete="name" required></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="err" class="app-err" role="alert" hidden></p>
+    <div class="btns"><button class="btn btn-dark" id="sendBtn" type="submit">Send my signup</button></div>
+  </div>
+</form>
+
+<section id="done" class="card gold" hidden style="margin-top:16px;max-width:860px">
+  <h3>Thank you for signing up!</h3>
+  <p>We'll contact you soon, check your reference, and email you a link for the background check. A confirmation is on its way to your inbox.</p>
+  <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a></div>
+</section>
+
+<script>
+{
+  // EACH YEAR: same Apps Script web app as register.html (it saves volunteers to the TBA Hub Sheet).
+  const APPLY_URL = 'https://script.google.com/macros/s/AKfycbxOcv5IUXUYcPdnduU3lu7IPGgPh1_KgY5nNDuP7ZkKFn9LHUle9BlouEs75MqxVQNEHA/exec';
+  const DRAFT = 'tba2027-volunteer-draft';
+  const form = document.getElementById('vol'), err = document.getElementById('err'), sendBtn = document.getElementById('sendBtn');
+  const val = n => { const el = form.elements[n]; return el ? (el.value || '').trim() : ''; };
+  const radio = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
+  const checks = n => [...form.querySelectorAll(`[name="${n}"]:checked`)].map(x => x.value);
+
+  // Age rules: 16–17 = helpers only, with a parent's contact. Drivers 25+.
+  function sync() {
+    const age = radio('ageGroup'), young = age === '16-17';
+    document.getElementById('youngNote').hidden = !young;
+    document.getElementById('parentBox').hidden = !young;
+    form.querySelectorAll('.adult input, .adult-only input').forEach(i => { i.disabled = young; if (young) i.checked = false; });
+    const drv = form.querySelector('[value="Driver"]');
+    drv.disabled = age !== '25+' && age !== ''; if (drv.disabled) drv.checked = false;
+    form.querySelectorAll('.adult, .adult-only').forEach(el => el.style.opacity = young ? .45 : 1);
+    drv.closest('label').style.opacity = drv.disabled ? .45 : 1;
+    document.getElementById('churchField').hidden = radio('member') !== 'No';
+  }
+  form.addEventListener('change', () => { sync(); save(); });
+  form.addEventListener('input', save);
+
+  // Keeps a draft on this device so a refresh doesn't lose answers.
+  function save() {
+    try {
+      const o = {};
+      [...form.elements].forEach(el => { if (!el.name || el.name === 'website') return;
+        if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; }
+        else if (el.type === 'checkbox') { (o[el.name] = o[el.name] || []); if (el.checked) o[el.name].push(el.value); }
+        else o[el.name] = el.value; });
+      localStorage.setItem(DRAFT, JSON.stringify(o));
+    } catch (x) {}
+  }
+  function restore() {
+    try {
+      const o = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (!o) return;
+      [...form.elements].forEach(el => { if (!el.name || !(el.name in o)) return;
+        if (el.type === 'radio') el.checked = o[el.name] === el.value;
+        else if (el.type === 'checkbox') el.checked = [].concat(o[el.name]).includes(el.value);
+        else el.value = o[el.name]; });
+    } catch (x) {}
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.hidden = true;
+    form.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+    const missing = [...form.querySelectorAll('[required]')].filter(el =>
+      el.type === 'radio' ? !radio(el.name) : el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    form.querySelectorAll('[data-req]').forEach(el => { if (!el.closest('[hidden]') && !el.value.trim()) missing.push(el); });
+    const em = form.elements.email;
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) missing.push(em);
+    let msg = 'Please fill in the highlighted fields.';
+    if (!checks('roles').length) { missing.push(document.getElementById('roles')); msg = 'Please choose at least one way you can help.'; }
+    if (missing.length) {
+      const marks = missing.map(el => el.type === 'radio' || el.type === 'checkbox' ? el.closest('fieldset,label') : el);
+      marks.forEach(el => el.classList.add('bad'));
+      err.textContent = msg; err.hidden = false;
+      marks[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
+    const data = {
+      kind: 'volunteer', website: val('website'),
+      first: val('first'), last: val('last'), email: val('email'), phone: val('phone'),
+      ageGroup: radio('ageGroup'), gender: radio('gender'), member: radio('member'), church: val('church'), lang: radio('lang') || 'EN',
+      roles: checks('roles'), weeks: checks('weeks'), trips: checks('trips'), times: radio('times'),
+      languages: checks('languages'), certs: checks('certs'), experience: val('experience'), size: val('size'),
+      refName: val('refName'), refPhone: val('refPhone'), refRelation: val('refRelation'),
+      parentName: val('parentName'), parentPhone: val('parentPhone'),
+      bgCheck: form.elements.bgCheck.checked, safety: form.elements.safety.checked, training: form.elements.training.checked,
+      signature: val('signature')
+    };
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+    try {
+      const r = await fetch(APPLY_URL, { method: 'POST', body: JSON.stringify(data) });
+      const res = await r.json();
+      if (!res.ok) throw new Error(res.error || 'Not saved');
+      try { localStorage.removeItem(DRAFT); } catch (x) {}
+      form.hidden = true;
+      const d = document.getElementById('done'); d.hidden = false;
+      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (x) {
+      err.textContent = (x && x.message && x.message !== 'Failed to fetch' ? x.message + ' ' : '') +
+        'Your signup was not sent. Please try again, or call Natalia at (904) 294-0020.';
+      err.hidden = false;
+    } finally { sendBtn.disabled = false; sendBtn.textContent = 'Send my signup'; }
+  });
+
+  restore(); sync();
+}
+</script>
+
+<section style="padding-bottom:72px;max-width:860px">
+  <div class="card sand">
+    <strong>Questions about volunteering?</strong>
+    <p>Contact our director, Natalia Muzichuk: <a href="tel:+19042940020">(904) 294-0020</a> · <a href="mailto:natalia@teenbibleacademy.org">natalia@teenbibleacademy.org</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Teen Bible Academy · a ministry of Bread of Life Church · 1747 E Republic Rd, Springfield, MO</span>
+    <span>© 2027 Teen Bible Academy</span>
+  </div>
+</footer>
+</body>
+</html>
