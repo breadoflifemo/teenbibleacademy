@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send photos · TBA staff</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F2E8">
+<meta name="apple-mobile-web-app-title" content="TBA Photos">
+<link rel="icon" href="images/hub-icon.png">
+<link rel="apple-touch-icon" href="images/hub-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F6F2E8;color:#58585A;font:400 17px/1.5 Inter,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+header img{width:48px;height:48px;object-fit:contain}
+h1,h2{font-family:Montserrat,"Avenir Next",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.15;color:#434345;margin:0}
+h1{font-size:24px;font-weight:800}
+h2{font-size:26px;font-weight:800}
+.card{background:#fff;border-radius:28px;padding:24px 20px}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text],select{width:100%;min-height:54px;padding:12px 16px;border:1px solid #DCD3BE;border-radius:16px;background:#fff;color:#434345;font:inherit}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234B6691' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
+.field{margin-bottom:18px}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:12px 20px;border:0;border-radius:999px;font:700 18px/1.2 Inter,system-ui,sans-serif;cursor:pointer;text-align:center}
+.gold{background:#FDB813;color:#434345}
+.outline{background:#fff;color:#4B6691;border:2px solid #4B6691}
+.link{background:none;color:#4B6691;font-size:16px;font-weight:600;min-height:48px;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible,#files:focus-visible+.btn{outline:3px solid #4B6691;outline-offset:3px}
+#files{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.picked{text-align:center;margin:18px 0;font-weight:600;color:#434345}
+.small{font-size:15px;color:#6B6B6E;margin:14px 0 0;text-align:center}
+.warn{background:#FFF4D6;color:#434345;border-radius:16px;padding:12px 16px;margin:16px 0 0;font-size:16px}
+.bar{height:16px;border-radius:99px;background:#E4EAF3;overflow:hidden;margin:20px 0 10px}
+.bar i{display:block;height:100%;width:0;background:#4B6691;border-radius:99px;transition:width .3s}
+.center{text-align:center}
+.tick{width:72px;height:72px;margin:4px auto 16px;border-radius:50%;background:#FDB813;display:grid;place-items:center}
+.stack>*+*{margin-top:12px}
+.who{text-align:center;font-size:15px;color:#6B6B6E;margin-top:16px}
+.who button{display:inline;width:auto;min-height:44px;padding:8px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="images/logo.png" alt=""><h1>Send photos to TBA</h1></header>
+
+  <section class="card" id="v-setup" hidden>
+    <form id="setup">
+      <div class="field"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" maxlength="40" required></div>
+      <div class="field" id="code-field"><label for="code">Staff code</label><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+      <button class="gold" id="setup-go">Continue</button>
+      <p class="warn" id="setup-msg" role="alert" hidden></p>
+      <p class="small">You only do this once on this phone.</p>
+    </form>
+  </section>
+
+  <section class="card" id="v-pick" hidden>
+    <div class="field"><label for="day">Day</label><select id="day"></select></div>
+    <input type="file" id="files" multiple accept="image/*,video/*">
+    <label class="btn gold" for="files" id="pick-label" style="margin:0">Pick photos and videos</label>
+    <div id="chosen" hidden>
+      <p class="picked" id="summary"></p>
+      <button class="gold" id="send">Send</button>
+      <button class="link" id="clear">Start over</button>
+    </div>
+    <p class="warn" id="pick-msg" role="alert" hidden></p>
+    <p class="small" id="pick-hint">After you pick, your phone may need a minute to get videos ready.</p>
+  </section>
+
+  <section class="card center" id="v-send" hidden>
+    <h2 id="send-title">Sending…</h2>
+    <div class="bar" id="bar" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p id="send-count" style="margin:0;font-weight:600"></p>
+    <p class="warn" id="send-msg" role="status">Keep this page open until it says everything was sent.</p>
+  </section>
+
+  <section class="card center" id="v-done" hidden>
+    <div class="tick" id="done-tick"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#434345" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg></div>
+    <h2 id="done-title" tabindex="-1"></h2>
+    <p id="done-text"></p>
+    <div class="stack"><button class="gold" id="retry" hidden>Try again</button><button class="outline" id="more">Send more</button></div>
+  </section>
+
+  <p class="who" id="who" hidden>Sending as <b id="who-name"></b> <button class="link" id="change">Change</button></p>
+</main>
+
+<script>
+(() => {
+  // Web app link of the separate "TBA Photo Upload" script (not the applications one).
+  const API_URL = 'https://script.google.com/macros/s/AKfycbw6BMvGAjWpYMnd20gYzKo5QWY9Ha2q8DLxrVDb89BDd8GHrfoE36tBwQV_kryksa4/exec';
+  const TZ = 'America/Chicago';
+  const RELAY_CHUNK = 4 * 1024 * 1024;      // must be a multiple of 256 KB
+  const STALL_MS = 45000;
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const show = v => ['setup', 'pick', 'send', 'done'].forEach(x => { $('v-' + x).hidden = x !== v; });
+  const note = (id, text) => { $(id).textContent = text || ''; $(id).hidden = !text; };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('tbaUp.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('tbaUp.' + k, JSON.stringify(v)); } catch {} }
+  };
+
+  let name = store.get('name', ''), code = '', cfg = store.get('cfg', null);
+  let picked = [], sending = false, dayTouched = false, useRelay = false, strikes = 0, wake = null;
+  const readHash = () => { try { return decodeURIComponent(location.hash.slice(1)).trim(); } catch { return ''; } };
+  code = readHash() || store.get('code', '');
+
+  /* ---------- talking to the script ---------- */
+  class Fatal extends Error {}
+  async function api(action, data) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 120000);
+    try {
+      const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, code, ...data }), signal: ctl.signal });
+      const j = await r.json();
+      if (j.error === 'code') throw new Fatal('code');
+      return j;
+    } finally { clearTimeout(t); }
+  }
+  // Waits for signal to come back instead of giving up. Resolves early when the phone says it's online again.
+  function pause(n) {
+    const ms = Math.min(30000, 1000 * 2 ** n) + Math.random() * 1000;
+    return new Promise(res => {
+      const end = () => { clearTimeout(t); removeEventListener('online', end); res(); };
+      const t = setTimeout(end, ms);
+      addEventListener('online', end);
+    });
+  }
+
+  /* ---------- days ---------- */
+  const iso = d => d.toISOString().slice(0, 10);
+  const shift = (day, n) => { const d = new Date(day + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+  // Springfield's date. Until 4 AM it's still "yesterday", so photos sent after a late night land on the right day.
+  function today() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() - 4 * 3600e3));
+  }
+  function fillDays() {
+    const now = today(), days = [], keep = dayTouched ? $('day').value : '';
+    const over = now > cfg.end;
+    const first = now < cfg.start ? shift(now, -6) : cfg.start;
+    for (let d = over ? cfg.end : now; d >= first; d = shift(d, -1)) days.push(d);
+    const label = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+    $('day').replaceChildren(...(over ? [new Option('Choose the day', '')] : []), ...days.map(d =>
+      new Option((d === now ? 'Today, ' : d === shift(now, -1) ? 'Yesterday, ' : '') + label(d), d)));
+    if (keep && days.includes(keep)) $('day').value = keep;
+  }
+
+  /* ---------- picking ---------- */
+  const EXT = /\.(jpe?g|png|hei[cf]|webp|gif|avif|dng|mov|mp4|m4v|3gp|webm|mkv)$/i;
+  const VID = /\.(mov|mp4|m4v|3gp|webm|mkv)$/i;
+  const isVideo = f => f.type ? f.type.startsWith('video/') : VID.test(f.name);
+  const okType = f => f.type && f.type !== 'application/octet-stream' ? /^(image|video)\//.test(f.type) && !/svg/.test(f.type) : EXT.test(f.name);
+  const size = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+  function describe(list) {
+    const v = list.filter(x => isVideo(x.file)).length, p = list.length - v;
+    return [p && plural(p, 'photo'), v && plural(v, 'video')].filter(Boolean).join(' and ');
+  }
+  function renderPick() {
+    const n = picked.length, bytes = picked.reduce((s, x) => s + x.file.size, 0);
+    $('chosen').hidden = !n;
+    $('pick-hint').hidden = !!n;
+    $('pick-label').textContent = n ? 'Add more' : 'Pick photos and videos';
+    $('pick-label').className = 'btn ' + (n ? 'outline' : 'gold');
+    if (n) {
+      $('summary').textContent = describe(picked) + ' · ' + size(bytes);
+      $('send').textContent = 'Send ' + describe(picked);
+    }
+  }
+  $('files').addEventListener('change', e => {
+    let bad = 0, big = 0;
+    for (const f of e.target.files) {
+      if (!okType(f) || !f.size) { bad++; continue; }
+      if (f.size > (isVideo(f) ? cfg.maxVideoMB : cfg.maxPhotoMB) * 1048576) { big++; continue; }
+      if (picked.some(x => x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified)) continue;
+      picked.push({ file: f, sent: 0, state: 'wait' });
+    }
+    e.target.value = '';
+    const total = picked.reduce((s, x) => s + x.file.size, 0);
+    note('pick-msg', [bad && plural(bad, 'file') + ' skipped (only photos and videos can be sent).', big && plural(big, 'file') + ' skipped (too big).',
+      total > 300e6 && 'This is a big one. Wi-Fi will be much faster.'].filter(Boolean).join(' '));
+    renderPick();
+  });
+  $('day').addEventListener('change', () => { dayTouched = true; note('pick-msg', ''); });
+  $('clear').addEventListener('click', () => { picked = []; note('pick-msg', ''); renderPick(); });
+
+  /* ---------- sending ---------- */
+  async function fingerprint(f) {
+    const a = await f.slice(0, 262144).arrayBuffer(), b = await f.slice(Math.max(0, f.size - 65536)).arrayBuffer();
+    const all = new Uint8Array(a.byteLength + b.byteLength + 16);
+    all.set(new Uint8Array(a)); all.set(new Uint8Array(b), a.byteLength);
+    all.set(new TextEncoder().encode(String(f.size)), a.byteLength + b.byteLength);
+    return [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  // Unfinished uploads are remembered for 6 days, so picking the same file again continues it even if the page was closed.
+  const open = {
+    all() { const o = store.get('open', {}), t = Date.now() - 6 * 864e5; for (const k in o) if (o[k].t < t) delete o[k]; return o; },
+    put(k, s) { const o = this.all(); o[k] = { s, t: Date.now() }; store.set('open', o); },
+    del(k) { const o = this.all(); delete o[k]; store.set('open', o); }
+  };
+
+  function putDirect(x, offset) {
+    return new Promise((res, rej) => {
+      const xhr = new XMLHttpRequest();
+      let timer;
+      const arm = ms => { clearTimeout(timer); timer = setTimeout(() => xhr.abort(), ms); };
+      xhr.open('PUT', x.session);
+      xhr.setRequestHeader('Content-Range', `bytes ${offset}-${x.file.size - 1}/${x.file.size}`);
+      xhr.upload.onprogress = e => { x.sent = Math.min(x.file.size, offset + e.loaded); arm(STALL_MS); paint(); };
+      xhr.upload.onload = () => arm(120000);
+      xhr.onload = () => { clearTimeout(timer); xhr.status === 200 || xhr.status === 201 ? res() : rej(new Error('http ' + xhr.status)); };
+      xhr.onerror = xhr.onabort = () => { clearTimeout(timer); rej(new Error('network')); };
+      arm(STALL_MS);
+      xhr.send(offset ? x.file.slice(offset) : x.file);
+    });
+  }
+  const base64 = blob => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.slice(r.result.indexOf(',') + 1));
+    r.onerror = () => rej(new Fatal('read'));
+    r.readAsDataURL(blob);
+  });
+
+  async function openTicket(x, day) {
+    const key = x.fp + day, old = open.all()[key];
+    if (old) { x.session = old.s; return 'resume'; }
+    const r = await api('start', { name, day, origin: location.origin, files: [{ name: x.file.name, type: x.file.type, size: x.file.size, fp: x.fp }] });
+    const f = r.files && r.files[0];
+    if (!f || f.error === 'server') throw new Error(r.error || 'server');
+    if (f.error) throw new Fatal(f.error);
+    if (f.dup) return 'dup';
+    x.session = f.session;
+    open.put(key, x.session);
+    return 'new';
+  }
+
+  async function sendOne(x, day) {
+    try { x.fp = x.fp || await fingerprint(x.file); } catch { throw new Fatal('read'); }
+    let offset = 0, ask = false, tries = 0;
+    for (;;) {
+      try {
+        if (!x.session) {
+          const t = await openTicket(x, day);
+          if (t === 'dup') { x.state = 'dup'; x.sent = x.file.size; return; }
+          offset = 0; ask = t === 'resume';
+        }
+        if (ask) {
+          const s = await api('status', { session: x.session, size: x.file.size });
+          if (s.error === 'expired') { open.del(x.fp + day); x.session = null; continue; }
+          if (s.error) throw new Error(s.error);
+          if (s.done) break;
+          // The script answered, so there is signal. If direct sending still moved nothing, it's blocked: go through the script.
+          if (x.directFailed && s.offset <= offset && ++strikes >= 2) useRelay = true;
+          if (s.offset > offset) tries = 0;
+          x.directFailed = false;
+          offset = x.sent = s.offset; ask = false; paint();
+        }
+        if (useRelay) {
+          const piece = x.file.slice(offset, offset + RELAY_CHUNK);
+          const r = await api('chunk', { session: x.session, size: x.file.size, offset, data: await base64(piece) });
+          if (r.error) throw new Error(r.error);
+          if (r.done) break;
+          if (r.offset > offset) tries = 0; else throw new Error('stuck');
+          offset = x.sent = r.offset; paint();
+        } else {
+          try { await putDirect(x, offset); } catch (e) { x.directFailed = true; throw e; }
+          strikes = 0;
+          break;
+        }
+        waiting(x, false);
+      } catch (e) {
+        if (e instanceof Fatal) throw e;
+        ask = !!x.session;
+        if (++tries > 12) throw e;             // about five minutes with no progress at all
+        if (tries > 1) waiting(x, true);
+        await pause(tries - 1);
+      }
+    }
+    waiting(x, false);
+    open.del(x.fp + day);
+    x.sent = x.file.size; x.state = 'done';
+  }
+
+  const waiting = (x, on) => {
+    x.waiting = on;
+    $('send-msg').textContent = picked.some(y => y.waiting)
+      ? 'Weak signal. Still trying, and it will continue where it stopped. Keep this page open.'
+      : 'Keep this page open until it says everything was sent.';
+  };
+  function paint() {
+    const total = picked.reduce((s, x) => s + x.file.size, 0) || 1;
+    const pct = Math.min(100, Math.round(100 * picked.reduce((s, x) => s + x.sent, 0) / total));
+    $('bar').firstElementChild.style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', pct);
+    $('send-count').textContent = picked.filter(x => x.state === 'done' || x.state === 'dup').length + ' of ' + picked.length + ' sent · ' + pct + '%';
+  }
+  async function stayAwake() {
+    try { if (sending && navigator.wakeLock && document.visibilityState === 'visible') wake = await navigator.wakeLock.request('screen'); } catch {}
+  }
+
+  async function sendAll(day) {
+    sending = true;
+    show('send'); $('who').hidden = true; paint(); waiting({}, false); stayAwake();
+    const queue = picked.filter(x => x.state !== 'done' && x.state !== 'dup');
+    queue.forEach(x => { x.state = 'wait'; x.err = null; });
+    queue.sort((a, b) => a.file.size - b.file.size); // photos get through before long videos
+    let stop = false;
+    const worker = async () => {
+      while (queue.length && !stop) {
+        const x = queue.shift();
+        try { await sendOne(x, day); }
+        catch (e) { x.state = 'fail'; x.err = e.message; x.waiting = false; x.sent = 0; if (e.message === 'code' || e.message === 'day') stop = true; }
+        paint();
+      }
+    };
+    await Promise.all([worker(), worker()]);
+    sending = false;
+    if (wake) { try { await wake.release(); } catch {} wake = null; }
+    finish(day);
+  }
+  let lastDay = '';
+  function finish(day) {
+    lastDay = day;
+    if (picked.some(x => x.err === 'code')) return askSetup('That staff link has changed. Ask for the new one, or type the new code.');
+    const ok = picked.filter(x => x.state === 'done'), dup = picked.filter(x => x.state === 'dup'), left = picked.length - ok.length - dup.length;
+    const read = picked.some(x => x.err === 'read');
+    $('done-tick').hidden = !!left;
+    $('retry').hidden = !left;
+    $('done-title').textContent = left ? plural(left, 'file') + " didn't send" : 'All sent. Thank you!';
+    $('done-text').textContent = [ok.length && describe(ok) + ' sent.', dup.length && plural(dup.length, 'file') + ' had already been sent, so we skipped ' + (dup.length === 1 ? 'it.' : 'them.'),
+      left && (read ? "Your phone couldn't open " + (left === 1 ? 'it' : 'some of them') + '. Tap Send more and pick again.' : 'Check your signal, then tap Try again.')].filter(Boolean).join(' ');
+    show('done'); $('who').hidden = false; $('done-title').focus();
+  }
+  $('send').addEventListener('click', () => {
+    if (!dayTouched) fillDays();
+    const day = $('day').value;
+    if (!day) { note('pick-msg', 'Choose the day these are from.'); $('day').focus(); return; }
+    sendAll(day);
+  });
+  $('retry').addEventListener('click', () => sendAll(lastDay));
+  $('more').addEventListener('click', () => { picked = []; dayTouched = false; note('pick-msg', ''); openPick(); });
+  addEventListener('beforeunload', e => { if (sending) e.preventDefault(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    stayAwake();
+    if (!sending && cfg && !dayTouched) fillDays();
+  });
+
+  /* ---------- first time ---------- */
+  function openPick() { fillDays(); renderPick(); $('who-name').textContent = name; $('who').hidden = false; show('pick'); }
+  function askSetup(msg) {
+    $('name').value = name; $('code').value = code;
+    $('code-field').hidden = !!code && !msg;
+    note('setup-msg', msg); $('who').hidden = true; show('setup');
+  }
+  async function hello() {
+    const r = await api('hello');
+    if (!r.ok) throw new Error('server');
+    cfg = r; store.set('cfg', cfg); store.set('code', code);
+  }
+  $('setup').addEventListener('submit', async e => {
+    e.preventDefault();
+    name = $('name').value.trim(); code = $('code').value.trim();
+    if (!name) return;
+    if (!code) { $('code-field').hidden = false; note('setup-msg', 'Type the staff code.'); return; }
+    $('setup-go').disabled = true; note('setup-msg', '');
+    try {
+      await hello(); store.set('name', name);
+      if (readHash() !== code) history.replaceState(null, '', '#' + encodeURIComponent(code)); // so a Home Screen icon keeps the code
+      openPick();
+    }
+    catch (err) { $('code-field').hidden = false; note('setup-msg', err.message === 'code' ? "That code isn't right. Check it and try again." : "Couldn't connect. Check your signal and try again."); }
+    $('setup-go').disabled = false;
+  });
+  $('change').addEventListener('click', () => askSetup(''));
+  addEventListener('hashchange', () => { if (!sending && readHash()) { code = readHash(); boot(); } });
+
+  function boot() {
+    if (!API_URL) { askSetup("This page isn't turned on yet."); $('setup-go').disabled = true; return; }
+    if (!name || !code || !cfg) return askSetup('');
+    openPick(); // works right away on weak signal; the code is checked in the background
+    hello().then(() => { if (!sending && !picked.length && !dayTouched) fillDays(); })
+      .catch(e => { if (e.message === 'code' && !sending) askSetup("That code isn't right. Ask for the new staff link."); });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
