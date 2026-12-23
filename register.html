@@ -39,7 +39,7 @@
 <section class="banner" style="padding-bottom:32px">
   <p class="eyebrow">Teen Bible Academy 2027</p>
   <h1 style="font-size:clamp(40px,5vw,70px)">Register for <span class="hl">TBA 2027</span></h1>
-  <p class="lead">Have you read the <a href="rules.html" target="_blank" rel="noopener">rules and dress code</a> with your teen? Then you're ready. About 10 minutes, all on this page. You can register several students in one application.</p>
+  <p class="lead">Have you read the <a href="rules.html" target="_blank" rel="noopener">rules and dress code</a> with your teen? Then you're ready. About 10 minutes, all on this page. <strong>One application per student.</strong> If you have more than one, finish the application and payment for the first, then register the next.</p>
 </section>
 
 <div class="progress" id="progress">
@@ -100,8 +100,8 @@
     </div>
   </div>
 
+  <p class="app-note" id="draftNote" role="status" hidden></p>
   <div id="students"></div>
-  <button type="button" class="btn btn-line add" id="addStudent">+ Add another student</button>
 
   <div class="card app-card">
     <h3>Agreement</h3>
@@ -117,7 +117,8 @@
 
 <template id="studentTpl">
   <div class="card app-card student">
-    <div class="student-head"><h3>Student <span class="n"></span></h3><button type="button" class="linkbtn remove">Remove</button></div>
+    <div class="student-head"><h3>Student</h3></div>
+    <p class="app-note"><strong>One student only.</strong> After you pay, you can register another student, and we'll fill in your family's information for you.</p>
     <div class="grid2">
       <label class="f">First name <i>*</i><input data-k="first" required></label>
       <label class="f">Last name <i>*</i><input data-k="last" required></label>
@@ -151,7 +152,7 @@
 
 <!-- ===== STEP 2: PAYMENT (Subsplash event) ===== -->
 <section id="pay" hidden>
-  <p class="reg-note" role="status">Application received. Now complete the payment below. Use the same parent name and email, and add each student. We also emailed you this payment link, so you can finish later.</p>
+  <p class="reg-note" role="status">Application received. Now complete the payment for this student below. Choose one ticket only, and use the same parent name and email. We also emailed you this payment link, so you can finish later.</p>
   <div class="reg-help pay-top"><p>Payment page not loading, or a card or Apple Pay not working?</p><a class="btn btn-gold" id="payNewTab" href="https://subsplash.com/breadoflifemo/lb/ev/+852smhk/register" target="_blank" rel="noopener">Open payment in a new tab</a></div>
   <div class="reg-frame"><iframe id="payFrame" title="TBA 2027 payment" data-src="https://subsplash.com/breadoflifemo/lb/ev/+852smhk/register" allow="payment"></iframe></div>
   <div class="reg-help"><button class="btn btn-dark" id="finishBtn" type="button">I've paid: finish</button></div>
@@ -160,13 +161,13 @@
 <section id="waitDone" class="card gold" hidden style="margin-top:16px">
   <h3>You're on the waitlist.</h3>
   <p>Thank you for applying. TBA 2027 is full right now, so we've added your application to the waitlist. If a spot opens, we'll contact you with a link to pay. Questions? Call Natalia at (904) 294-0020.</p>
-  <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a></div>
+  <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a><button class="btn btn-line another" type="button">Register another student</button></div>
 </section>
 
 <section id="done" class="card gold" hidden style="margin-top:16px">
   <h3>You're all set. Thank you!</h3>
   <p>You'll get a payment receipt by email from Subsplash. If you chose 2 or 3 payments, we'll text or email you before each one is due. Questions? Call Natalia at (904) 294-0020.</p>
-  <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a></div>
+  <div class="btns"><a class="btn btn-dark" href="index.html">Back to home</a><button class="btn btn-line another" type="button">Register another student</button></div>
 </section>
 
 <div class="reg-help" id="skipPay">
@@ -222,7 +223,7 @@
 .photo-field.bad{border:1.5px solid #B3261E;border-radius:16px;padding:12px 14px}
 .photo-msg{margin:8px 0 0;font-weight:400;font-size:15px;color:#8C1D18}
 .age-warn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#FFF3C4;color:#5A4500;font-size:15px}
-.add{justify-self:start}
+.another{font-family:inherit;background:transparent}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .app-full{margin:0;padding:16px 20px;border-radius:16px;background:#FFF3C4;border:1px solid #E5C65A;color:#4A3B00}
 .app-err{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:#FCE8E6;color:#8C1D18;font-weight:600}
@@ -240,7 +241,7 @@
   // EACH YEAR: APPLY_URL = the Google Apps Script web app URL (ends in /exec);
   // Payment iframe data-src (above) = the Subsplash event address + "/register".
   const APPLY_URL = 'https://script.google.com/macros/s/AKfycbxOcv5IUXUYcPdnduU3lu7IPGgPh1_KgY5nNDuP7ZkKFn9LHUle9BlouEs75MqxVQNEHA/exec';
-  const DRAFT = 'tba2027-draft';
+  const DRAFT = 'tba2027-draft', NEXT = 'tba2027-next';  // NEXT: extra students from drafts saved before Dec 2026, when one form took several
 
   const form = document.getElementById('app');
   const list = document.getElementById('students');
@@ -259,16 +260,9 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return null;
     let a = 2027 - +m[1]; if (+m[2] > 6 || (+m[2] === 6 && +m[3] > 21)) a--; return a;
   }
-  function renumber() {
-    [...list.children].forEach((c,i) => {
-      c.querySelector('.n').textContent = i + 1;
-      c.querySelector('.remove').hidden = list.children.length === 1;
-    });
-  }
   function addStudent(data) {
     const node = tpl.content.firstElementChild.cloneNode(true);
     if (data) node.querySelectorAll('[data-k]').forEach(el => { if (data[el.dataset.k] != null) el.value = data[el.dataset.k]; });
-    node.querySelector('.remove').onclick = () => { node.remove(); renumber(); save(); progress(); };
     const bd = node.querySelector('[data-k="birthdate"]'), w = node.querySelector('.age-warn');
     const check = () => { const a = ageOn(bd.value); w.hidden = a === null || (a >= 13 && a <= 17);
       bd.dataset.young = a !== null && a < 13 ? '1' : '';
@@ -288,7 +282,7 @@
       pf.value = ''; showPhoto(); save(); progress();
     });
     showPhoto();
-    list.appendChild(node); renumber();
+    list.appendChild(node);
   }
   // Shrinks a photo to 800px on its long side and returns it as a JPEG data URL, so it uploads fast on phones.
   function shrink(file, max = 800) {
@@ -306,10 +300,19 @@
       img.src = url;
     });
   }
-  document.getElementById('addStudent').onclick = () => {
-    if (list.children.length >= 6) return;
-    addStudent(); list.lastElementChild.querySelector('input').focus(); save(); progress();
-  };
+  // One application per student. "Register another student" starts a new one with the family's answers filled in.
+  let sent = null;
+  const waiting = () => { try { return JSON.parse(localStorage.getItem(NEXT) || '[]'); } catch (e) { return []; } };
+  document.querySelectorAll('.another').forEach(b => b.onclick = () => {
+    if (!sent && localStorage.getItem(DRAFT)) { location.assign('register.html'); return; }   // an unsent application is still open
+    const next = waiting(), first = next.shift();
+    const d = Object.assign({}, sent || {}, { students: first ? [first] : [], signature: '', agree: false, allergyAgree: false });
+    try {
+      localStorage.setItem(DRAFT, JSON.stringify(d));
+      if (next.length) localStorage.setItem(NEXT, JSON.stringify(next)); else localStorage.removeItem(NEXT);
+    } catch (e) {}
+    location.assign('register.html');
+  });
 
   function collect() {
     const v = n => (form.elements[n] && form.elements[n].value || '').trim();
@@ -344,7 +347,15 @@
     const l = form.querySelector('[name=lang][value="' + (d.lang || 'EN') + '"]'); if (l) l.checked = true;
     set('e_name', (d.emergency || {}).name); set('e_phone', (d.emergency || {}).phone);
     set('signature', d.signature);
-    (d.students && d.students.length ? d.students : [null]).forEach(addStudent);
+    const all = d.students || [];
+    addStudent(all[0]);
+    if (all.length > 1) {
+      try { localStorage.setItem(NEXT, JSON.stringify(waiting().concat(all.slice(1)))); } catch (e) {}
+      const n = document.getElementById('draftNote');
+      n.textContent = 'We now take one application per student. This one is for ' + (all[0].first || 'your first student') +
+        '. After you pay, choose "Register another student" and the answers you already typed will be there.';
+      n.hidden = false; save();
+    }
   }
   const nm = document.getElementById('nonMember');
   function syncMember() {
@@ -394,16 +405,23 @@
         : el.type === 'hidden' ? el.closest('.photo-field') : el);
       marks.forEach(el => el.classList.add('bad'));
       err.textContent = [...form.querySelectorAll('[data-k="birthdate"]')].some(el => el.dataset.young)
-        ? 'A student is under 13 on June 21, 2027. Please remove that student to continue.'
-        : missing.some(el => el.type === 'hidden') ? 'Please fill in the highlighted fields, including a photo of each student.'
+        ? 'This student is under 13 on June 21, 2027, so we can\'t accept this application.'
+        : missing.some(el => el.type === 'hidden') ? 'Please fill in the highlighted fields, including a student photo.'
         : 'Please fill in the highlighted fields.'; err.hidden = false;
       marks[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
     sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
     try {
-      const r = await fetch(APPLY_URL, { method: 'POST', body: JSON.stringify(collect()) });
-      const res = await r.json();
+      const data = collect();
+      let res;
+      try { res = await (await fetch(APPLY_URL, { method: 'POST', body: JSON.stringify(data) })).json(); }
+      catch (x) { res = null; }   // no answer: it may still have been saved
+      if (!res) {
+        err.textContent = 'We couldn\'t confirm that your application went through. Please check your email first. If you got our confirmation, don\'t send it again: use the payment link in that email. If nothing comes in a few minutes, press Send again, or call Natalia at (904) 294-0020.';
+        err.hidden = false; return;
+      }
       if (!res.ok) throw new Error(res.error || 'Not saved');
+      sent = data;
       try { localStorage.removeItem(DRAFT); } catch (x) {}
       if (res.waitlist) {
         form.hidden = true; document.getElementById('skipPay').hidden = true;
@@ -411,7 +429,7 @@
         w.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else showPay();
     } catch (x) {
-      err.textContent = (x && x.message && x.message !== 'Failed to fetch' ? x.message + ' ' : '') +
+      err.textContent = (x && x.message ? x.message + ' ' : '') +
         'Your application was not sent. Please try again, or call Natalia at (904) 294-0020.';
       err.hidden = false;
     } finally { sendBtn.disabled = false; sendBtn.textContent = isFull ? 'Join the waitlist' : 'Send application and continue to payment'; }
